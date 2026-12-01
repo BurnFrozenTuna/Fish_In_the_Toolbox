@@ -1,5 +1,9 @@
 # 2.6.0 — 2026-12-01
 
+## 2.6.2 — 2026-12-01
+
+- Added localized Cuttlefish Army attribution to the Grok Bot group heading.
+
 ## 2.6.1 — 2026-12-01
 
 - Reduced community banner width and moved community tools below the story chat platform banners in all three languages.

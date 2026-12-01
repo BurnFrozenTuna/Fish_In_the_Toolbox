@@ -1,5 +1,9 @@
 # 2.6.0 — 2026-12-01
 
+## 2.6.3 — 2026-12-01
+
+- Added EMSC’s local-install toolbox portal with Korean, English, and Japanese artwork and descriptions.
+
 ## 2.6.2 — 2026-12-01
 
 - Added localized Cuttlefish Army attribution to the Grok Bot group heading.

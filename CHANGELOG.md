@@ -1,5 +1,9 @@
 # 2.6.0 — 2026-12-01
 
+## 2.6.1 — 2026-12-01
+
+- Reduced community banner width and moved community tools below the story chat platform banners in all three languages.
+
 - 함께 쓰는 외부 도구 공간을 추가했습니다. Grok Bot 3종을 언어별 배너로 세로 배치했습니다.
 - 제작 가이드·이미지 태그 제작소·상태창 제작소 링크와 Grok 유료 플랜 이용 안내를 제공합니다. 마우스 및 키보드 선택 시 말풍선으로도 표시합니다.
 - 다른 작업자의 도구 묶음을 추가할 수 있도록 목록을 분리했습니다.

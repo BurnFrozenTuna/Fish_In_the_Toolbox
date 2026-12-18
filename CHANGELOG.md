@@ -1,4 +1,9 @@
-# 2.6.0 — 2026-12-01
+# Changelog
+
+## 2.8.0 — 2026-12-18
+
+- Added Bahasa Indonesia to the toolbox, all six tools, the lab, the guide and credits.
+
 
 ## 2.7.0 — 2026-12-18
 

@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fish In the Toolbox — Catatan kerja</title><meta name="description" content="Catatan praktis untuk tipografi GPT, latar, susunan chibi, dan gambar eksternal."><meta name="author" content="Frozen_Tuna"><meta name="color-scheme" content="dark">
+<link rel="alternate" hreflang="ko" href="../legacy.html">
+<link rel="alternate" hreflang="en" href="../en/legacy.html">
+<link rel="alternate" hreflang="ja" href="../ja/legacy.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --bg3: #1c2330;
+    --border: #30363d;
+    --border-bright: #444c56;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --text-dim: #484f58;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --accent3: #d2a8ff;
+    --accent4: #ffa657;
+    --accent5: #ff7b72;
+    --tag-bg: #1f3048;
+    --tag-text: #79c0ff;
+    --code-bg: #161b22;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* layout */
+  .shell {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* sidebar */
+  .sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 32px 0 40px;
+  }
+
+  .sidebar-logo {
+    padding: 0 24px 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .sidebar-logo .product {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .sidebar-logo .title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .sidebar-logo .subtitle {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  .nav-section {
+    padding: 8px 0;
+  }
+
+  .nav-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 8px 24px 4px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 24px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.15s, background 0.15s;
+    border-left: 2px solid transparent;
+  }
+
+  .nav-item:hover {
+    color: var(--text);
+    background: rgba(255,255,255,0.04);
+  }
+
+  .nav-item.active {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background: rgba(88,166,255,0.06);
+  }
+
+  .nav-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* main */
+  .main {
+    flex: 1;
+    min-width: 0;
+    padding: 48px 60px 80px;
+    max-width: 860px;
+  }
+
+  /* page header */
+  .page-header {
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-header .eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .page-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  .page-header .desc {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  /* sections */
+  .section {
+    margin-bottom: 56px;
+  }
+
+  .section-anchor {
+    display: block;
+    position: relative;
+    top: -80px;
+    visibility: hidden;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .section-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .section p {
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    line-height: 1.8;
+  }
+
+  .section p strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* callout */
+  .callout {
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .callout-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  .callout.info { background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.2); color: #9ecbff; }
+  .callout.tip  { background: rgba(63,185,80,0.08);  border: 1px solid rgba(63,185,80,0.2);  color: #85e89d; }
+  .callout.warn { background: rgba(255,166,87,0.08); border: 1px solid rgba(255,166,87,0.2); color: #ffb86c; }
+
+  /* node cards */
+  .node-grid {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .node-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    transition: border-color 0.15s;
+  }
+
+  .node-card:hover { border-color: var(--border-bright); }
+
+  .node-card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .node-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  .node-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .node-card-desc {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* field table */
+  .field-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 13.5px;
+  }
+
+  .field-table th {
+    text-align: left;
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .field-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid rgba(48,54,61,0.5);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+
+  .field-table tr:last-child td { border-bottom: none; }
+
+  .field-table .field-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--accent3);
+    white-space: nowrap;
+  }
+
+  .field-table .field-desc { color: var(--text-muted); }
+
+  /* code block */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: #c9d1d9;
+    overflow-x: auto;
+    margin: 16px 0;
+    white-space: pre;
+  }
+
+  .code-block .cm { color: var(--text-dim); }
+  .code-block .kw { color: var(--accent5); }
+  .code-block .st { color: var(--accent2); }
+  .code-block .nm { color: var(--accent3); }
+  .code-block .vl { color: var(--accent4); }
+
+  /* flow diagram */
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 20px 0;
+  }
+
+  .flow-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .flow-box {
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    color: var(--text-dim);
+    font-size: 16px;
+  }
+
+  .flow-down {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .flow-down-arrow {
+    color: var(--text-dim);
+    font-size: 18px;
+    line-height: 1.2;
+    padding: 2px 0;
+  }
+
+  /* arch diagram */
+  .arch {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .arch-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .arch-row:last-child { border-bottom: none; }
+
+  .arch-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    width: 90px;
+    flex-shrink: 0;
+  }
+
+  .arch-content {
+    flex: 1;
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+
+  .arch-content strong { color: var(--text); font-weight: 600; }
+
+  /* tag chip */
+  .chip {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    padding: 1px 7px;
+    border-radius: 4px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    margin: 1px 2px;
+    white-space: nowrap;
+  }
+
+  .chip.green { background: rgba(63,185,80,0.1); color: #85e89d; }
+  .chip.purple { background: rgba(210,168,255,0.1); color: var(--accent3); }
+  .chip.orange { background: rgba(255,166,87,0.1); color: var(--accent4); }
+  .chip.red { background: rgba(255,123,114,0.1); color: var(--accent5); }
+
+  /* divider */
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 40px 0;
+  }
+
+  /* scroll */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 3px; }
+
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    .main { padding: 32px 24px 60px; }
+  }
+
+  /* ── screenshots ── */
+  .shot { margin: 22px 0 26px; }
+  .shot img {
+    display: block; width: 100%; height: auto;
+    border: 1px solid var(--border-bright);
+    border-radius: 10px;
+    background: var(--bg2);
+    box-shadow: 0 6px 22px rgba(0,0,0,0.35);
+  }
+  .shot figcaption {
+    margin-top: 9px; font-size: 12.5px; line-height: 1.6;
+    color: var(--text-dim); padding-left: 2px;
+  }
+  .shot figcaption b { color: var(--text-muted); font-weight: 600; }
+  .shot.narrow img { max-width: 620px; }
+
+  /* ── language tabs ── */
+  .lang-tabs { display: flex; gap: 6px; margin: 4px 0 20px; }
+  .lang-tabs a {
+    flex: 1; text-align: center; font-size: 12px; font-weight: 600;
+    padding: 7px 0; border-radius: 7px; text-decoration: none;
+    color: var(--text-muted); background: var(--bg3);
+    border: 1px solid var(--border-bright); transition: all 0.15s ease;
+  }
+  .lang-tabs a:hover { color: var(--text); }
+  .lang-tabs a.active {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+
+  .shot-row { display: flex; gap: 16px; margin: 20px 0; flex-wrap: wrap; }
+  .shot-row .shot { flex: 1; min-width: 240px; margin: 0; }
+  @media (max-width: 560px) { .shot-row { flex-direction: column; } }
+
+.fish-sign { position: fixed; bottom: 18px; right: 20px; z-index: 50; display: flex; align-items: center; gap: 8px; text-decoration: none; user-select: none; cursor: pointer; }
+  .fish-sign-tip { font-size: 12px; line-height: 1.4; color: var(--text-muted); background: var(--bg3); border: 1px solid var(--border-bright); padding: 6px 11px; border-radius: 999px; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,0.35); opacity: 0; transform: translateX(8px); transition: opacity 0.22s ease, transform 0.22s ease; pointer-events: none; }
+  .fish-sign-tip b { color: var(--accent3); font-weight: 600; }
+  .fish-sign-emoji { font-size: 26px; opacity: 0.55; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)); transition: opacity 0.22s ease, transform 0.22s ease; }
+  .fish-sign:hover .fish-sign-tip { opacity: 1; transform: translateX(0); }
+  .fish-sign:hover .fish-sign-emoji { opacity: 1; transform: translateY(-2px) scale(1.08); }
+
+:root { --text-muted:#a0acbc; --text-dim:#96a2b2; }
+html{scroll-behavior:smooth;scroll-padding-top:32px}
+body{font-size:16px;line-height:1.85;overflow-wrap:break-word}
+.shell{max-width:1600px;margin:0 auto}
+.sidebar{width:272px;padding-top:35px}
+.brand{display:block;color:var(--text);text-decoration:none;font-size:23px;font-weight:700;line-height:1.3;margin-top:12px;letter-spacing:-.7px}
+.brand span{font-size:23px}.edition{font-size:13px;color:var(--text-muted);margin-top:16px}
+.nav-label.group{display:block;font-size:14px;letter-spacing:0;text-transform:none;color:#d2dbe7;text-decoration:none;line-height:1.7;margin:8px 0}
+.alias{font-size:12px;color:var(--text-muted);display:block}.nav-item{font-size:15px;padding-top:9px;padding-bottom:9px}.blue{background:var(--accent)}.green{background:var(--accent2)}.purple{background:var(--accent3)}.orange{background:var(--accent4)}
+.subnav{display:flex;gap:12px;padding:8px 25px 4px;font-size:12px}.subnav a{color:var(--text-muted);text-decoration:none}.subnav a:hover{color:var(--accent)}
+.sidebar-footer{margin:32px 24px;border-top:1px solid var(--border);padding-top:22px;color:var(--text-muted);font-size:13px}
+.main{padding:48px 64px 80px;max-width:1120px;min-width:0;flex:1;width:calc(100% - 272px)}
+.page-intro{padding-bottom:34px;border-bottom:1px solid var(--border);margin-bottom:42px}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--accent);font-weight:700;margin-bottom:14px}
+.page-intro h1{font-size:clamp(29px,3vw,40px);letter-spacing:-1.2px;line-height:1.3;margin-bottom:18px}
+.page-intro>p:not(.eyebrow){color:#b5c0cf;font-size:16px;line-height:1.9}
+.language-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 27px}
+.language-tab{display:inline-block;border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:14px;font-weight:500;text-decoration:none;color:var(--text-muted);background:var(--bg2);min-height:40px}
+.language-tab:hover{border-color:var(--accent);color:var(--text)}.language-tab.selected{border-color:var(--accent);color:#b6d9ff;background:#152c47}
+.feedback{border-top:1px solid var(--border);margin-top:55px;padding-top:30px}.feedback h2{font-size:20px;line-height:1.6;margin-bottom:12px}.feedback p{margin-bottom:15px;color:#bdc8d7}.feedback-link{display:inline-block;color:#a4cfff;border:1px solid #365575;border-radius:6px;padding:8px 15px;text-decoration:none;font-size:14px}.feedback-link:hover{background:#152c47}.feedback .translation-note{margin-top:23px;font-size:14px;line-height:1.9;color:var(--text-muted)}
+html[lang="ja"] body{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif}html[lang="en"] body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+html[lang="en"] .nav-item,html[lang="ja"] .nav-item{line-height:1.6}
+.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:23px}.meta span{font-size:12px;border:1px solid var(--border);padding:2px 10px;border-radius:5px;color:var(--text-muted)}
+article h2.level-1{font-size:26px;line-height:1.5;letter-spacing:-.6px;margin:65px 0 21px;padding-top:30px;border-top:1px solid var(--border)}
+article h2.level-1:first-child{margin-top:0;padding-top:0;border:0}
+article h3.level-2{font-size:24px;line-height:1.45;letter-spacing:-.5px;margin:50px 0 21px;padding-left:14px;border-left:4px solid var(--accent)}
+#background{border-color:var(--accent2)}#chibi{border-color:var(--accent3)}#principle,#format,#services{border-color:var(--accent4)}
+article h4{font-size:18px;margin:30px 0 13px;line-height:1.6}article h5{font-size:19px;color:var(--accent);margin:38px 0 16px;line-height:1.65}
+article p{margin:0 0 18px}article ul,article ol{margin:0 0 22px;padding-left:24px}article li{margin:7px 0}article strong{font-weight:700;color:#f0f5fc}
+article a{color:#79b8ff;text-underline-offset:4px;word-break:break-word}
+article pre{font-family:'JetBrains Mono',Consolas,monospace;font-size:13px;line-height:1.8;background:#111823;border:1px solid var(--border);border-radius:8px;padding:22px 24px;overflow:auto;margin:22px 0;white-space:pre;max-width:100%;tab-size:2}
+article pre code{padding:0;background:none;color:#cbd9eb;font-size:inherit;white-space:pre}
+article :not(pre)>code{font-size:.87em;background:#202b3b;color:#bad7ff;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+article blockquote{border-left:3px solid var(--accent3);background:rgba(210,168,255,.055);padding:18px 22px;margin:22px 0;color:#c7d0df;border-radius:0 7px 7px 0}article blockquote p:last-child{margin:0}
+article figure{margin:28px 0 30px;border:1px solid var(--border);background:#161b22;border-radius:10px;overflow:hidden}
+article figure img{display:block;width:100%;height:auto;margin:0;padding:0}article figure:first-of-type img{padding:18px}
+article figcaption{font-size:13px;line-height:1.8;color:var(--text-muted);padding:17px 20px;border-top:1px solid var(--border)}
+.table-scroll{width:100%;overflow-x:auto;margin:22px 0 28px;border:1px solid var(--border);border-radius:8px}article table{width:100%;border-collapse:collapse;font-size:14px;margin:0}article th{font-size:13px;background:#1c2532;color:#e1e8f1;text-align:left;font-weight:600;white-space:nowrap}article td,article th{padding:13px 15px;border-bottom:1px solid var(--border);vertical-align:top}article tr:last-child td{border-bottom:0}article td{min-width:100px}article td:last-child{min-width:220px}article td:first-child{min-width:125px}
+article details{margin:22px 0 32px;padding:0 20px;background:#141b26;border:1px solid var(--border);border-radius:8px}article summary{padding:14px 0;color:var(--text-muted);cursor:pointer;font-size:13px;line-height:1.7}article summary small{font-size:13px}article details[open]{padding-bottom:14px}article details[open] summary{border-bottom:1px solid var(--border);margin-bottom:20px}article details h4{font-size:17px}
+.fish-sign{right:22px;bottom:20px;padding:8px}.fish-sign:focus-visible .fish-sign-tip{opacity:1;transform:none}.fish-sign:focus-visible .fish-sign-emoji{opacity:1}.fish-sign-emoji{font-size:29px}.fish-sign-tip{font-size:12px}
+.skip{position:fixed;left:12px;top:-80px;z-index:100;background:var(--accent);color:#0d1117;padding:8px 14px}.skip:focus{top:12px}
+a:focus-visible,summary:focus-visible,.table-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.end-note{font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:24px;margin-top:55px;display:flex;justify-content:space-between;gap:20px;padding-right:36px}.end-note a{color:var(--accent);text-decoration:none}
+.mobile-toc{display:none}
+@media(max-width:1000px){.main{padding:36px 32px 70px}.sidebar{width:242px}.brand{font-size:21px}}
+@media(max-width:760px){.shell{display:block}.sidebar{display:none}.main{width:100%;padding:28px 20px 76px}.page-intro{margin-bottom:24px;padding-bottom:24px}.mobile-toc{display:block;border:1px solid var(--border);background:var(--bg2);border-radius:7px;padding:12px 16px;margin-bottom:32px;font-size:14px}.mobile-toc summary{cursor:pointer}.mobile-toc nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:15px}.mobile-toc a{color:var(--accent);text-decoration:none}article h2.level-1{font-size:23px;margin-top:46px}article h3.level-2{font-size:22px;margin-top:38px}article pre{padding:16px;font-size:12px}article details{padding-left:13px;padding-right:13px}article figure:first-of-type img{padding:9px}article figcaption{padding:13px 15px}.fish-sign{right:10px;bottom:12px}.fish-sign-tip{max-width:70vw;white-space:normal}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.guide-portal{margin:32px 0 20px;padding:22px 24px;border:1px solid #284d38;border-left:4px solid #3fb950;border-radius:10px;background:#101f19}.guide-portal h2{margin:0 0 10px;font-size:1.1rem;color:#7ee787}.guide-portal p{margin:0 0 12px}.guide-portal a{font-weight:700}.guide-portal small{display:block;margin-top:8px;color:#8b949e}
+.contributors{margin-top:32px;padding-top:24px;border-top:1px solid var(--border)}.contributors h2{font-size:1.1rem;margin:0 0 12px}.contributors p{font-size:.92rem;color:var(--text-muted)}.contributors a{color:var(--accent);font-weight:700}
+.tool-links{display:flex;flex-wrap:wrap;gap:12px 24px}.tool-links a{display:inline-block;border:1px solid #375a48;border-radius:8px;padding:10px 14px;background:#162b21}
+
+
+:root { --text-muted:#a0acbc; --text-dim:#96a2b2; }
+html{scroll-behavior:smooth;scroll-padding-top:32px}
+body{font-size:16px;line-height:1.85;overflow-wrap:break-word}
+.shell{max-width:1600px;margin:0 auto}
+.sidebar{width:272px;padding-top:35px}
+.brand{display:block;color:var(--text);text-decoration:none;font-size:23px;font-weight:700;line-height:1.3;margin-top:12px;letter-spacing:-.7px}
+.brand span{font-size:23px}.edition{font-size:13px;color:var(--text-muted);margin-top:16px}
+.nav-label.group{display:block;font-size:14px;letter-spacing:0;text-transform:none;color:#d2dbe7;text-decoration:none;line-height:1.7;margin:8px 0}
+.alias{font-size:12px;color:var(--text-muted);display:block}.nav-item{font-size:15px;padding-top:9px;padding-bottom:9px}.blue{background:var(--accent)}.green{background:var(--accent2)}.purple{background:var(--accent3)}.orange{background:var(--accent4)}
+.subnav{display:flex;gap:12px;padding:8px 25px 4px;font-size:12px}.subnav a{color:var(--text-muted);text-decoration:none}.subnav a:hover{color:var(--accent)}
+.sidebar-footer{margin:32px 24px;border-top:1px solid var(--border);padding-top:22px;color:var(--text-muted);font-size:13px}
+.main{padding:48px 64px 80px;max-width:1120px;min-width:0;flex:1;width:calc(100% - 272px)}
+.page-intro{padding-bottom:34px;border-bottom:1px solid var(--border);margin-bottom:42px}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--accent);font-weight:700;margin-bottom:14px}
+.page-intro h1{font-size:clamp(29px,3vw,40px);letter-spacing:-1.2px;line-height:1.3;margin-bottom:18px}
+.page-intro>p:not(.eyebrow){color:#b5c0cf;font-size:16px;line-height:1.9}
+.language-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 27px}
+.language-tab{display:inline-block;border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:14px;font-weight:500;text-decoration:none;color:var(--text-muted);background:var(--bg2);min-height:40px}
+.language-tab:hover{border-color:var(--accent);color:var(--text)}.language-tab.selected{border-color:var(--accent);color:#b6d9ff;background:#152c47}
+.feedback{border-top:1px solid var(--border);margin-top:55px;padding-top:30px}.feedback h2{font-size:20px;line-height:1.6;margin-bottom:12px}.feedback p{margin-bottom:15px;color:#bdc8d7}.feedback-link{display:inline-block;color:#a4cfff;border:1px solid #365575;border-radius:6px;padding:8px 15px;text-decoration:none;font-size:14px}.feedback-link:hover{background:#152c47}.feedback .translation-note{margin-top:23px;font-size:14px;line-height:1.9;color:var(--text-muted)}
+html[lang="ja"] body{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif}html[lang="en"] body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+html[lang="en"] .nav-item,html[lang="ja"] .nav-item{line-height:1.6}
+.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:23px}.meta span{font-size:12px;border:1px solid var(--border);padding:2px 10px;border-radius:5px;color:var(--text-muted)}
+article h2.level-1{font-size:26px;line-height:1.5;letter-spacing:-.6px;margin:65px 0 21px;padding-top:30px;border-top:1px solid var(--border)}
+article h2.level-1:first-child{margin-top:0;padding-top:0;border:0}
+article h3.level-2{font-size:24px;line-height:1.45;letter-spacing:-.5px;margin:50px 0 21px;padding-left:14px;border-left:4px solid var(--accent)}
+#background{border-color:var(--accent2)}#chibi{border-color:var(--accent3)}#principle,#format,#services{border-color:var(--accent4)}
+article h4{font-size:18px;margin:30px 0 13px;line-height:1.6}article h5{font-size:19px;color:var(--accent);margin:38px 0 16px;line-height:1.65}
+article p{margin:0 0 18px}article ul,article ol{margin:0 0 22px;padding-left:24px}article li{margin:7px 0}article strong{font-weight:700;color:#f0f5fc}
+article a{color:#79b8ff;text-underline-offset:4px;word-break:break-word}
+article pre{font-family:'JetBrains Mono',Consolas,monospace;font-size:13px;line-height:1.8;background:#111823;border:1px solid var(--border);border-radius:8px;padding:22px 24px;overflow:auto;margin:22px 0;white-space:pre;max-width:100%;tab-size:2}
+article pre code{padding:0;background:none;color:#cbd9eb;font-size:inherit;white-space:pre}
+article :not(pre)>code{font-size:.87em;background:#202b3b;color:#bad7ff;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+article blockquote{border-left:3px solid var(--accent3);background:rgba(210,168,255,.055);padding:18px 22px;margin:22px 0;color:#c7d0df;border-radius:0 7px 7px 0}article blockquote p:last-child{margin:0}
+article figure{margin:28px 0 30px;border:1px solid var(--border);background:#161b22;border-radius:10px;overflow:hidden}
+article figure img{display:block;width:100%;height:auto;margin:0;padding:0}article figure:first-of-type img{padding:18px}
+article figcaption{font-size:13px;line-height:1.8;color:var(--text-muted);padding:17px 20px;border-top:1px solid var(--border)}
+.table-scroll{width:100%;overflow-x:auto;margin:22px 0 28px;border:1px solid var(--border);border-radius:8px}article table{width:100%;border-collapse:collapse;font-size:14px;margin:0}article th{font-size:13px;background:#1c2532;color:#e1e8f1;text-align:left;font-weight:600;white-space:nowrap}article td,article th{padding:13px 15px;border-bottom:1px solid var(--border);vertical-align:top}article tr:last-child td{border-bottom:0}article td{min-width:100px}article td:last-child{min-width:220px}article td:first-child{min-width:125px}
+article details{margin:22px 0 32px;padding:0 20px;background:#141b26;border:1px solid var(--border);border-radius:8px}article summary{padding:14px 0;color:var(--text-muted);cursor:pointer;font-size:13px;line-height:1.7}article summary small{font-size:13px}article details[open]{padding-bottom:14px}article details[open] summary{border-bottom:1px solid var(--border);margin-bottom:20px}article details h4{font-size:17px}
+.fish-sign{right:22px;bottom:20px;padding:8px}.fish-sign:focus-visible .fish-sign-tip{opacity:1;transform:none}.fish-sign:focus-visible .fish-sign-emoji{opacity:1}.fish-sign-emoji{font-size:29px}.fish-sign-tip{font-size:12px}
+.skip{position:fixed;left:12px;top:-80px;z-index:100;background:var(--accent);color:#0d1117;padding:8px 14px}.skip:focus{top:12px}
+a:focus-visible,summary:focus-visible,.table-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.end-note{font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:24px;margin-top:55px;display:flex;justify-content:space-between;gap:20px;padding-right:36px}.end-note a{color:var(--accent);text-decoration:none}
+.mobile-toc{display:none}
+@media(max-width:1000px){.main{padding:36px 32px 70px}.sidebar{width:242px}.brand{font-size:21px}}
+@media(max-width:760px){.shell{display:block}.sidebar{display:none}.main{width:100%;padding:28px 20px 76px}.page-intro{margin-bottom:24px;padding-bottom:24px}.mobile-toc{display:block;border:1px solid var(--border);background:var(--bg2);border-radius:7px;padding:12px 16px;margin-bottom:32px;font-size:14px}.mobile-toc summary{cursor:pointer}.mobile-toc nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:15px}.mobile-toc a{color:var(--accent);text-decoration:none}article h2.level-1{font-size:23px;margin-top:46px}article h3.level-2{font-size:22px;margin-top:38px}article pre{padding:16px;font-size:12px}article details{padding-left:13px;padding-right:13px}article figure:first-of-type img{padding:9px}article figcaption{padding:13px 15px}.fish-sign{right:10px;bottom:12px}.fish-sign-tip{max-width:70vw;white-space:normal}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.guide-portal{margin:32px 0 20px;padding:22px 24px;border:1px solid #284d38;border-left:4px solid #3fb950;border-radius:10px;background:#101f19}.guide-portal h2{margin:0 0 10px;font-size:1.1rem;color:#7ee787}.guide-portal p{margin:0 0 12px}.guide-portal a{font-weight:700}.guide-portal small{display:block;margin-top:8px;color:#8b949e}
+.contributors{margin-top:32px;padding-top:24px;border-top:1px solid var(--border)}.contributors h2{font-size:1.1rem;margin:0 0 12px}.contributors p{font-size:.92rem;color:var(--text-muted)}.contributors a{color:var(--accent);font-weight:700}
+.tool-links{display:flex;flex-wrap:wrap;gap:12px 24px}.tool-links a{display:inline-block;border:1px solid #375a48;border-radius:8px;padding:10px 14px;background:#162b21}
+</style><style>.languages,.topbar,.language-tabs,nav{flex-wrap:wrap}.languages{max-width:100%}.languages a{white-space:nowrap}html:lang(zh-TW) body{word-break:normal;overflow-wrap:anywhere}html:lang(zh-TW) .community-banner small{display:block;text-align:center;color:#d4ecff}</style><link rel="alternate" hreflang="zh-TW" href="../zh-TW/legacy.html"><link rel="alternate" hreflang="id" href="../id/legacy.html"><style>html:lang(id) body{overflow-wrap:anywhere}html:lang(id) .community-banner small{display:block;text-align:center;color:#d4ecff}.languages,.language-tabs,.topbar{flex-wrap:wrap;min-width:0}</style></head><body><a class="skip" href="#content">Langsung ke isi</a>
+<div class="shell"><aside class="sidebar" aria-label="Daftar isi"><div class="sidebar-logo"><div class="product">CATATAN FROZEN_TUNA</div><a class="brand" href="#top">Fish In<br>the Toolbox <span>🐟</span></a><div class="edition">Bahasa Indonesia · Catatan kerja</div></div>
+<nav><div class="nav-section"><a class="nav-label group" href="#gpt">Meminta bantuan GPT</a><a class="nav-item" href="#typography"><span class="nav-dot blue"></span>Tipografi</a><a class="nav-item" href="#background"><span class="nav-dot green"></span>Latar</a><a class="nav-item" href="#chibi"><span class="nav-dot purple"></span>Tata letak chibi</a></div><div class="nav-section"><a class="nav-label group" href="#external">Memuat gambar dari<br>luar platform <span class="alias">(gambar eksternal)</span></a><a class="nav-item" href="#principle"><span class="nav-dot orange"></span>Cara kerja</a><a class="nav-item" href="#format"><span class="nav-dot orange"></span>Sintaks gambar</a><a class="nav-item" href="#services"><span class="nav-dot orange"></span>Layanan hosting</a><div class="subnav"><a href="#nsfw-yes">Diizinkan</a><a href="#nsfw-no">Dilarang</a><a href="#nsfw-unknown">Belum jelas</a></div></div></nav><div class="sidebar-footer">Catatan dari berbagai percobaan,<br>siap dipakai saat diperlukan.</div></aside>
+<main id="content" class="main"><header id="top" class="page-intro"><a id="tool-home-link" href="index.html#tools" style="display:inline-block;margin-bottom:20px;padding:10px 16px;border:1px solid #5f8b9d;border-radius:10px;color:#7ee7d6">← Kembali ke alat</a><nav class="language-tabs" aria-label="Pilih bahasa"><a class="language-tab" href="../legacy.html" hreflang="ko" lang="ko">한국어</a><a class="language-tab" href="../en/legacy.html" hreflang="en" lang="en">English</a><a class="language-tab" href="../ja/legacy.html" hreflang="ja" lang="ja">日本語</a><a class="language-tab" href="../zh-TW/legacy.html" lang="zh-TW" hreflang="zh-TW">繁體中文（台灣）</a><a class="language-tab selected" href="../id/legacy.html" lang="id" hreflang="id" aria-current="page">Bahasa Indonesia</a></nav><p class="eyebrow">AI · VISUAL · HOSTING GAMBAR</p><h1>Fish In the Toolbox</h1><p>Saya membuat halaman ini untuk berbagi beberapa hal yang kurang pas dimasukkan ke panduan StoryEngine.<br>Semoga bisa membantu meski hanya satu orang lagi.</p><div class="meta"><span>English</span><span>Pengamatan · pengalaman langsung</span><span>2026.09.13</span></div></header>
+<section class="guide-portal" id="tools" aria-labelledby="tools-title"><h2 id="tools-title">🧰 Alat siap pakai</h2><p>Hapus metadata PNG, simpan sebagai WebP, atau perkecil WebP animasi. Semuanya di peramban tanpa unggahan ke server.</p><div class="tool-links"><a href="../tools/png-to-webp/index.html?lang=id">Buka PNG → WebP ↗</a><a href="../tools/webp-5mb/index.html?lang=id">Buka WebP animasi → 5 MB ↗</a><a href="../tools/background-remover/index.html?lang=id">Potong objek ↗</a><a href="../tools/animation-maker/index.html?lang=id">Pembuat animasi ↗</a><a href="../tools/mosaic-brush/index.html?lang=id">Mosaik dan buram ↗</a><a href="../tools/intro-maker/index.html?lang=id">Pembuat video intro ↗</a></div></section>
+<details class="mobile-toc"><summary>Daftar isi</summary><nav><a href="#typography">Tipografi</a><a href="#background">Latar</a><a href="#chibi">Tata letak chibi</a><a href="#principle">Cara kerja</a><a href="#format">Sintaks gambar</a><a href="#services">Layanan hosting</a></nav></details><article><h2 id="gpt" class="level-1">Meminta bantuan GPT</h2>
+<p>Di sini saya merangkum cara menyusun permintaan tipografi, latar, dan tata letak chibi yang memudahkan saya menyampaikan ide saat berkarya.</p>
+<p>Hasil pembuatan gambar bisa berbeda-beda. Gunakan pengamatan dan contoh ini sebagai titik awal lalu sesuaikan kata dan ketentuannya dengan kebutuhan Anda.</p>
+<h3 id="typography" class="level-2">Tipografi</h3>
+<p>Saya lebih mudah memeriksa hasil jika teks persis, pergantian baris, tata letak, gaya huruf, dan batas dekorasi dijelaskan terpisah.</p>
+<h4 id="note-1" class="level-3">Tentukan dahulu</h4>
+<ul>
+<li><strong>Teks persis</strong> Tulis kata demi kata yang harus muncul.</li>
+<li><strong>Baris dan blok</strong> Tentukan pergantian baris dan pengelompokan kata.</li>
+<li><strong>Prioritas</strong> Tentukan apakah teks atau karakter yang harus menarik perhatian dahulu.</li>
+<li><strong>Gaya huruf</strong> Tentukan warna isi, garis tepi, ketebalan, dan bentuk huruf.</li>
+<li><strong>Dekorasi</strong> Batasi jumlah atau kepadatan dan tentukan posisinya.</li>
+<li><strong>Pertahankan teks</strong> Minta agar ejaan tidak diubah dan teks tidak ditambah atau dihapus.</li>
+</ul>
+<h4 id="note-2" class="level-3">Contoh perintah dasar</h4>
+<details class="code-example"><summary>Lihat perintah tipografi</summary><p>Utamakan teks yang mudah dibaca. Tulis Welcome di baris pertama dan Library di baris kedua, rata tengah dengan jarak cukup. Gunakan huruf stiker tebal membulat berwarna putih dengan garis hijau muda seperti papan dukungan idola. Tambahkan sedikit not musik, kilau, dan hati di luar huruf. Hindari pita dan bingkai, kurangi cahaya serta bayangan, gunakan latar transparan. Pertahankan ejaan dan jangan tambahkan kata.</p><pre><code class="language-text"># Typography Priority
+* text is the primary focal point
+* maintain high legibility
+* decorative elements remain secondary
+
+# Text Content
+First line: `Welcome`
+Second line: `Library`
+
+# Layout
+* centered two-line composition
+* first line above second line
+* clear spacing between lines
+* no overlapping decorations
+
+# Letter Style
+* white fill
+* light green outline
+* bold rounded sticker lettering
+* clean readable shapes
+
+# Decoration
+* idol fan-sign sticker atmosphere
+* a few small music notes, sparkles, and hearts
+* keep decorations sparse and outside the lettering
+* no extra ribbons or decorative frames
+* restrained glow and drop shadows
+
+# Background
+* transparent background
+
+# Text Preservation
+* keep all English text exactly as written
+* do not alter spelling
+* do not add extra letters or words
+</code></pre></details>
+<h4 id="note-3" class="level-3">Bagi judul panjang menjadi beberapa blok visual</h4>
+<p>Kalimat panjang lebih mudah dibaca jika dibagi menjadi beberapa baris dan kelompok penekanan. Berikut contohnya.</p>
+<details class="code-example"><summary>Lihat perintah tata letak teks</summary><p>Kelompokkan dua baris putih di kiri dan satu blok hijau limau besar di kanan. Pertahankan teks Korea pada contoh agar sesuai dengan gambarnya.</p><pre><code class="language-text">[ GPT한테      ] [ 짬때리기 ]
+[ 비주얼라이즈 ] [          ]
+</code></pre></details>
+<p>Buat dua baris di kiri dan satu kata besar di kanan setinggi kedua baris. Gunakan warna dasar dan satu aksen dengan sedikit hiasan di luar huruf. Teks Korea dipertahankan agar sesuai dengan hasil berikut.</p>
+<figure><img loading="lazy" decoding="async" src="../assets/images/typography-block-example.png" alt="Tulisan stiker Korea dengan dua baris putih di kiri dan huruf hijau limau besar di kanan"><figcaption>Contoh karya saya. Dua baris kiri dan kata besar di kanan terbaca sebagai satu kesatuan. Bintang dan hati berada di luar huruf. Ini contoh pembagian blok, meski batas dekorasi belum sepenuhnya terpenuhi.</figcaption></figure>
+<h4 id="note-4" class="level-3">Yang perlu diperiksa setelah gambar jadi</h4>
+<p>Meski ejaan dan baris benar, kadang muncul pita, cahaya, bayangan besar, atau ikon tambahan. Selain jenis dekorasi, sebutkan batas seperti “sedikit”, “di luar huruf”, atau “jangan terlalu memperlebar siluet”.</p>
+<p>Gaya yang kuat atau terlalu banyak warna bisa membuat huruf terlihat seperti hiasan. Jika sulit dibaca, kurangi hiasan dan warna lalu periksa lagi teksnya. Selalu periksa sendiri ejaan pada hasil akhir.</p>
+<h3 id="background" class="level-2">Latar</h3>
+<p>Untuk latar, saya memisahkan sudut pandang, kedalaman, cahaya, dan kepadatan detail agar adegan lebih jelas. Bagian ini khusus latar, tanpa penampilan, pakaian, atau pose karakter.</p>
+<h4 id="note-5" class="level-3">Mulai dengan gambaran singkat</h4>
+<p>Jelaskan adegan secara singkat dalam bahasa Anda lalu uraikan per bagian jika perlu. Lokasi dan warna berikut dapat diganti.</p>
+<details class="code-example"><summary>Lihat catatan singkat latar</summary><p>Jalan desa menanjak pada awal malam, dilihat sejajar mata. Sisakan ruang tengah untuk teks atau gambar. Pisahkan latar depan, tengah, dan belakang. Kurangi kontras dan saturasi di kejauhan. Gunakan gaya anime modern, warna datar dan bayangan sederhana. Langit ungu di cakrawala, semakin gelap ke atas. Satu lampu jalan di kiri dan cahaya langit lembut, tanpa lampu tambahan.</p><pre><code class="language-text">Purpose: background for adding text or an image later
+Place: a quiet uphill rural road
+Time: early night
+Viewpoint: eye-level view along the road
+Space: separate foreground, midground, and background; reduce contrast and saturation with distance
+Style: modern anime look, flat colors, simple cel shading
+Sky: purple near the horizon, darker toward the top
+Light: soft ambient sky light, one distant streetlight on the left
+Density: sparse surroundings, no clutter in the center
+Limits: no extra streetlights, decorative lighting, or strong glow
+</code></pre></details>
+<h4 id="note-6" class="level-3">Cara menyusun permintaan</h4>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabel, gulir ke samping jika perlu"><table>
+<thead>
+<tr>
+<th>Topik</th>
+<th>Yang perlu dijelaskan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tujuan dan komposisi</td>
+<td>Apakah lanskap menjadi fokus utama atau latar untuk elemen lain, dan area yang harus kosong.</td>
+</tr>
+<tr>
+<td>Tempat dan waktu</td>
+<td>Medan, bangunan, lingkungan, musim, dan waktu.</td>
+</tr>
+<tr>
+<td>Kamera</td>
+<td>Sejajar mata, dari atas atau bawah, arah pandang, dan sudut lensa.</td>
+</tr>
+<tr>
+<td>Ruang</td>
+<td>Latar depan, tengah, belakang, dan kedalaman.</td>
+</tr>
+<tr>
+<td>Gaya</td>
+<td>Era, garis, warna datar, dan teknik bayangan.</td>
+</tr>
+<tr>
+<td>Pencahayaan</td>
+<td>Peran cahaya utama dan sekitar, arah, serta sumber yang terlihat.</td>
+</tr>
+<tr>
+<td>Warna</td>
+<td>Warna utama dan aksen, saturasi, kontras, dan suhu warna.</td>
+</tr>
+<tr>
+<td>Gerakan</td>
+<td>Arah dan kekuatan angin serta benda yang terpengaruh.</td>
+</tr>
+<tr>
+<td>Bahan</td>
+<td>Tekstur kasar, permukaan dof atau mengilap, dan pantulan.</td>
+</tr>
+<tr>
+<td>Kepadatan detail</td>
+<td>Objek yang perlu ada, area yang disederhanakan, dan yang dibiarkan kosong.</td>
+</tr>
+</tbody></table></div>
+<h4 id="note-7" class="level-3">Bedakan dua jenis perspektif</h4>
+<p><strong>Perspektif geometris</strong> menentukan bentuk ruang. Objek mengecil di kejauhan, tepi jalan bertemu, atau bangunan berjajar.</p>
+<p><strong>Perspektif atmosferis</strong> memberi kesan jauh lewat kontras dan saturasi yang berkurang atau kabut tipis. Jelaskan bagaimana kejauhan seharusnya terlihat.</p>
+<h4 id="note-8" class="level-3">Perjelas gaya dan pencahayaan</h4>
+<p>Lengkapi “anime style” dengan era, teknik warna, bayangan, dan tingkat detail permukaan. Untuk kesan datar, coba “flat coloring”, “clean cel shading”, dan “simple shadow shapes”.</p>
+<p>Bedakan <strong>satu cahaya utama</strong> dengan <strong>satu sumber cahaya buatan yang terlihat</strong>. Jika ada cahaya langit dan lampu jalan, jelaskan peran masing-masing. Jika jumlahnya penting, tulis “tepat satu sumber cahaya buatan terlihat di seluruh adegan” lalu periksa hasilnya.</p>
+<h4 id="note-9" class="level-3">Perintah khusus latar</h4>
+<p>Adegan jalan desa diadaptasi untuk membuat latar saja. Contoh karya terkait ada di bawah. Perintah yang disunting ini mungkin berbeda dari perintah asli gambar tersebut.</p>
+<details class="code-example"><summary>Lihat perintah latar</summary><p>Gambar hanya latar tanpa karakter. Sisakan ruang tengah untuk lapisan lain. Gunakan gaya anime modern dengan warna datar, cel shading bersih, bayangan sederhana, sedikit tekstur dan sapuan. Jalan desa yang sepi menanjak pada awal malam. Langit ungu di cakrawala dan semakin gelap ke atas. Kamera sejajar mata mengikuti jalan dengan perspektif sedang. Bedakan tiga lapis jarak dengan ukuran konsisten, kontras dan saturasi rendah serta kabut tipis di kejauhan. Gunakan cahaya langit lembut. Satu-satunya cahaya buatan yang terlihat adalah lampu jalan jauh di kiri yang menerangi area kecil. Sesuaikan pantulan dan bayangan, hindari hiasan, lampu tambahan, dan kilau kuat. Pertahankan kontras lembut di tengah, jalan kering dan tanah dof dengan sedikit pantulan.</p><pre><code class="language-text"># Purpose
+* background-only image, with no people or characters
+* leave a quiet central area for a later text or image overlay
+
+# Background
+## Art Style
+* modern anime style
+* flat coloring and clean cel shading
+* simple shadow shapes
+* restrained surface detail and reduced painterly rendering
+
+## Field Information
+* a quiet uphill rural road at early night
+* sparse countryside surroundings
+* purple near the horizon, with the sky darkening toward the top
+* one distant streetlight on the left
+
+## Spatial Structure
+* consistent perspective and object scale with distance
+* clear foreground, midground, and background separation
+* distant objects gradually lose contrast and saturation
+* subtle distance haze
+
+# Camera and Composition
+* eye-level view looking along the uphill road
+* moderate perspective
+* keep the central area uncluttered
+* sparse foreground objects
+
+# Lighting
+* soft ambient evening light from the sky
+* exactly one visible artificial light source in the entire scene:
+  the distant streetlight on the left
+* the streetlight casts a small, restrained pool of light nearby
+* shadows and reflections follow the stated lighting
+* no additional lamps, spotlights, or decorative light sources
+* restrained glow and highlights
+
+# Color
+* a controlled palette with purple near the horizon
+* restrained saturation in distant scenery
+* gentle contrast in the central overlay area
+
+# Material Response
+* the dry road and surrounding ground remain mostly matte
+* subtle reflections consistent with the scene lighting
+
+# Overall Direction
+* calm, quiet rural atmosphere
+* controlled environmental detail
+* keep the open central area free of added decorations
+</code></pre></details>
+<figure><img loading="lazy" decoding="async" src="../assets/images/rural-evening-background-example.png" alt="Tanjakan desa di bawah langit malam ungu, dengan lampu di kiri serta gunung dan desa di kejauhan di kanan"><figcaption>Contoh latar karya saya. Perhatikan tanjakan, lampu di kiri, cakrawala ungu, dan lapisan pegunungan jauh. Kontras jalan depan berbeda dari pemandangan jauh. Jalan, tanaman, dan desa masih cukup detail. Sebutkan tiap area jika ingin menyederhanakannya.</figcaption></figure>
+<h4 id="note-10" class="level-3">Yang perlu diperiksa setelah gambar jadi</h4>
+<ul>
+<li><strong>Pemandangan terlalu ramai</strong> Sebutkan area yang perlu disederhanakan atau dikosongkan.</li>
+<li><strong>Lampu berlebih</strong> Tegaskan jumlah dan letak sumber cahaya.</li>
+<li><strong>Terlalu bervolume atau mengilap</strong> Jelaskan hasil yang diinginkan, misalnya warna datar dan permukaan dof.</li>
+<li><strong>Kedalaman kurang jelas</strong> Jelaskan perbedaan ukuran, kontras, dan saturasi menurut jarak.</li>
+<li><strong>Menambahkan angin</strong> Tentukan arah, kekuatan, dan objek yang bergerak.</li>
+</ul>
+<p>Saya biasanya menjelaskan hasil yang diinginkan dahulu, lalu memberi batas singkat pada hal yang sering berlebihan. Pilih bagian yang relevan saja. Mulai dari hubungan dan batas yang penting.</p>
+<h3 id="chibi" class="level-2">Tata letak chibi</h3>
+<p>Fokus di sini adalah posisi beberapa karakter chibi dan urutan perhatian. Wajah serta siluet yang menonjol membuat posisi yang janggal lebih mudah terlihat.</p>
+<h4 id="note-11" class="level-3">Apa pusat perhatiannya?</h4>
+<p>Saat karakter, teks, logo, dan properti berbagi ruang, putuskan mana yang harus terlihat dahulu.</p>
+<p>Jika karakter menjadi fokus</p>
+<details class="code-example"><summary>Lihat perintah yang mengutamakan karakter</summary><p>Utamakan siluet karakter. Teks menjadi unsur kedua dan dekorasi hanya sebagai pelengkap.</p><pre><code class="language-text"># Priority
+* characters are the primary focal point
+* text remains secondary
+* decorative elements remain supportive
+* character silhouettes remain the strongest visual elements
+</code></pre></details>
+<p>Jika teks menjadi fokus</p>
+<details class="code-example"><summary>Lihat perintah yang mengutamakan teks</summary><p>Pastikan teks terbaca dahulu. Gunakan karakter sebagai hiasan pendukung yang mengarahkan mata ke teks.</p><pre><code class="language-text"># Priority
+* text is the primary focal point
+* characters function as supporting decoration
+* text must be the first element the viewer notices
+* character placement guides attention toward the text
+</code></pre></details>
+<h4 id="note-12" class="level-3">Tata letak menurut jumlah karakter</h4>
+<p>Susunan berikut bisa dijadikan titik awal.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabel, gulir ke samping jika perlu"><table>
+<thead>
+<tr>
+<th>Jumlah</th>
+<th>Posisi</th>
+<th>Urutan pandang</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2</td>
+<td>A kiri, B kanan</td>
+<td>A → B</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A atas, B kiri bawah, C kanan bawah</td>
+<td>A → B → C</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A kiri atas, B kanan atas, C kiri bawah, D kanan bawah</td>
+<td>A → B → C → D</td>
+</tr>
+</tbody></table></div>
+<p>Hindari siluet yang terlalu bertumpuk dan sebutkan karakter yang harus terlihat dahulu. Untuk empat karakter, mulai dari susunan 2×2 atau arah diagonal yang cocok dengan adegan.</p>
+<p>Susunan tiga karakter</p>
+<details class="code-example"><summary>Lihat perintah tata letak chibi</summary><p>Susun tiga karakter chibi membentuk segitiga. A di atas, B di kiri bawah, C di kanan bawah. Pisahkan siluet dan arahkan pandangan dari A ke B lalu C. Jangan biarkan dekorasi mengalihkan perhatian.</p><pre><code class="language-text"># Layout
+* three chibi characters in a triangular composition
+* character A at the top
+* character B at the lower left
+* character C at the lower right
+* keep each character silhouette clearly separated
+
+# Reading Order
+* character A should be noticed first
+* the viewer&#39;s eye then moves to character B, then character C
+* keep decorative elements secondary to the characters
+</code></pre></details>
+<h4 id="note-13" class="level-3">Yang perlu diperiksa setelah gambar jadi</h4>
+<p>Jika gambar ramai tetapi fokusnya kabur, periksa prioritas sebelum menambah detail. Siapa yang terlihat dahulu, ke mana mata bergerak, dan apakah teks menghalanginya?</p>
+<h2 id="external" class="level-1">Memuat gambar dari luar platform (gambar eksternal)</h2>
+<h3 id="principle" class="level-2">Cara kerja</h3>
+<p>Gambar eksternal diunggah ke server dan ditampilkan melalui URL-nya. Layanan penyimpanan bisa berbeda dari platform yang menampilkannya.</p>
+<p>Alurnya adalah <strong>unggah gambar → dapatkan URL → tampilkan di platform</strong>.</p>
+<p>Tag dipakai untuk memilih gambar sesuai aturan. Dalam contoh ini huruf menandai pakaian atau situasi, angka menandai ekspresi atau properti. Setiap tag dikaitkan dengan URL gambar.</p>
+<h3 id="format" class="level-2">Sintaks gambar</h3>
+<p>Jika gambar Markdown didukung, gunakan format berikut. Ganti URL contoh dengan URL gambar asli. Markdown standar tidak memakai tanda kutip di sekeliling URL.</p>
+<pre><code class="language-markdown">![](https://example.com/images/A01.png)
+</code></pre>
+<p>Misalnya A berarti pakaian luar rumah dan 01 berarti tersenyum. Hubungkan A01 dengan gambar itu. Aturan adegan cukup memilih kode. Nama berkas boleh mengikuti kode, tetapi tidak wajib.</p>
+<details>
+<summary><small>Contoh untuk yang suka tantangan</small></summary>
+
+<h4 id="note-14" class="level-3">Ganti pakaian sesuai situasi dan ekspresi</h4>
+<blockquote>
+<p><strong>Pendaftaran format pemanggilan gambar khusus hanya tersedia di Rplay / StoryEngine / RomanticPlay.</strong> Opsi ini memungkinkan Anda menonaktifkan fitur tertentu lalu mendaftarkan format pemanggilan gambar sendiri. Batas platform tersebut hanya berlaku untuk opsi ini. Menampilkan gambar eksternal lewat URL juga bisa dilakukan di platform lain yang mendukungnya.</p>
+</blockquote>
+<p>Dalam contoh nyata ini, pakaian dipilih menurut tempat, waktu, dan kondisi tidur lalu digabung dengan nomor ekspresi. Di platform saya, menonaktifkan beberapa fitur memungkinkan pendaftaran format khusus. Saya menambahkan aturan seleksi di atasnya. Hasil asli memakai format (tag:) yang terdaftar. Pengaturan bergantung pada platform.</p>
+<p>Pertahankan pakaian antar kalimat. Simpan kode pakaian ENV di baris ringkasan situasi 🧷 pada HUD dan periksa ulang hanya saat keadaan berubah, seperti keluar, pulang, atau naik ke tempat tidur. NUM menandai ekspresi atau properti.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabel, gulir ke samping jika perlu"><table>
+<thead>
+<tr>
+<th>Kode pakaian</th>
+<th>Kondisi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>Di luar rumah kapan saja</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Di rumah dan di tempat tidur, sedang tidur, hampir tertidur, atau baru bangun</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Di rumah dan terjaga saat senja, malam, atau dini hari</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Di rumah dan terjaga saat pagi, siang, atau sore</td>
+</tr>
+</tbody></table></div>
+<p>Periksa urutan <strong>A → C → D → B</strong>, lalu berhenti pada kecocokan pertama. Ini instruksi asli yang saya gunakan, bukan kode C# yang bisa dijalankan. Label HUD berbahasa Korea dipertahankan.</p>
+<details class="code-example"><summary>Lihat aturan lengkap pergantian pakaian</summary><p>Akhiri setiap paragraf dan dialog dengan (tag: {ENV}{NUM}) tanpa URL langsung. Pilih kondisi pertama yang cocok. A untuk luar rumah kapan saja, C untuk tidur, hampir tidur, atau baru bangun di ranjang. Saat terjaga di rumah gunakan D pada senja, malam, dan dini hari atau B saat pagi, siang, dan sore. Baca 🧷 pada HUD terakhir, periksa ulang hanya saat masuk atau keluar rumah, naik atau turun dari tempat tidur, berganti pakaian, atau berganti periode waktu. Simpan hasilnya di 🧷. Pertahankan nilainya antarparagraf dan saat ragu. Jika narasi bertentangan, ikuti 🧷. Kode 01–15 berurutan berarti tersenyum, senyum tipis, marah, cemberut, terluka, kecewa, sedih, takut, kesal, merajuk, meremehkan, frustrasi, kewalahan, lepas kendali, dan datar. Contoh 17 berarti makan es krim sendirian. Tulis nama karakter dan dialog dalam tanda kutip. Narasi hanya untuk tindakan dan pikiran.</p><pre><code class="language-text">2. **Image Cue Rules:**
+   - All image output via `(tag:)` only. Direct URL embedding is strictly forbidden.
+   - Format: `(tag: {ENV}{NUM})` — e.g. `(tag: A3)`
+   - Append at the end of EVERY paragraph and dialogue block.
+   - **ENV Resolution (cascade — evaluate top-down, first match locks):**
+     1. Scene is OUTSIDE the residence                         → A  (holds for any TIME_CTX)
+     2. INSIDE + in bed (sleeping / drifting off / just woke)  → C  (frilled sleep set)
+     3. INSIDE + awake + TIME_CTX ∈ {DUSK, NIGHT, DAWN}        → D  (cozy hooded loungewear)
+     4. INSIDE + awake + TIME_CTX ∈ {MORNING, NOON, AFTERNOON} → B  (daytime home casual)
+
+   - **TIME_CTX gate:**
+     • C (sleep) is bound to the in-bed state, valid at any tick but realistically
+       only fires around {DUSK, NIGHT, DAWN}.
+     • D (lounge) is ELIGIBLE ONLY when awake at {DUSK, NIGHT, DAWN}.
+     • B never fires at {NIGHT, DAWN} unless the day has clearly restarted.
+     • A overrides time entirely — outdoors is always A.
+
+   - **ENV Persistence (anti-flicker · HUD-anchored):**
+     ENV is scene state, NOT a per-line choice, and its standing value
+     is STORED in the HUD (상황 요약 line, 🧷).
+
+     Each turn, resolve ENV in this order:
+       (1) READ the previous 🧷 value from the most recent HUD. This is
+           the current ENV unless something below overrides it.
+       (2) Check for a boundary crossing since that value was written:
+             leaves / enters residence        → A ↔ (B|C|D)
+             gets into bed                     → C
+             gets out of bed, still cozy       → D
+             new day starts / dresses          → B (or A if heading out)
+           Only a LOCATION boundary or a TIME_CTX advance that crosses one
+           of the cascade lines may change ENV.
+       (3) If a boundary was crossed, re-run the top-down cascade to get
+           the new letter. If NOT, KEEP the previous 🧷 value verbatim.
+       (4) Write the resulting letter back to 🧷 in this turn&#39;s HUD.
+
+     Within a single response spanning multiple paragraphs, ENV does NOT
+     change unless the prose itself crosses a boundary; do not re-evaluate
+     per paragraph. When ambiguous at any step, KEEP the previous 🧷 value.
+
+     The HUD 🧷 is the single source of truth for current ENV. If prose and
+     🧷 ever disagree, 🧷 wins and the prose is treated as the error.
+
+3. **Tag Index:**
+   EMOTION:
+   [Daily Tag Codes]
+01_Smile|02_light_smile|03_angry|04_pout|05_hurt|06_disappointed|07_sad|08_fear|09_irritated|10_sulk|11_contempt|12_frustrated|13_overwhelmed|14_unhinged|15_expressionless
+
+   PROP:
+17_eating_icecream_solo...
+
+4. **Dialogue Rule:**
+   - Format: `[Character Name]: &quot;Dialogue&quot; (tag: {ENV}{NUM})`
+   - Narrative paragraphs for actions/thoughts ONLY. `(tag: {ENV}{NUM})`
+</code></pre></details>
+<h4 id="note-15" class="level-3">Gunakan aturan seleksi untuk gambar eksternal</h4>
+<p>Contoh asli menghasilkan (tag: A3). Untuk menampilkan URL eksternal langsung, pertahankan aturan pakaian, ekspresi, dan penyimpanan status HUD lalu ubah hasil akhir ke sintaks gambar Markdown.</p>
+<details class="code-example"><summary>Lihat aturan pemilihan gambar</summary><p>Pilih ENV berdasarkan lokasi, waktu, dan keadaan tidur, lalu NUM berdasarkan ekspresi atau properti. Cari URL yang sesuai dan tampilkan dengan ![](URL).</p><pre><code class="language-text">Location, time, sleep state → choose outfit code ENV
+Expression or prop → choose number NUM
+ENV + NUM → select the associated image URL
+Output ![](image URL)
+</code></pre></details>
+<p>Jika berkas bernama A01.png, masukkan URL asli untuk A01 ke dalam ![](...). Huruf dan angka ditentukan sendiri. Pastikan kode, nama berkas, dan URL sesuai.</p>
+<p>Ganti instruksi “Direct URL embedding is strictly forbidden” dan format (tag:). Perbarui juga format keluaran di Dialogue Rule terakhir agar konsisten. Pisahkan aturan pemilihan dari sintaks tampilan supaya mudah disesuaikan.</p>
+<p>Contoh asli memakai A3 sedangkan indeks memakai 03_angry. Pilih A3 atau A03 sesuai kunci terdaftar. Pada giliran pertama belum ada HUD sebelumnya, jadi tetapkan nilai awal 🧷 sesuai adegan pembuka.</p>
+</details>
+
+<h3 id="services" class="level-2">Layanan hosting</h3>
+<p>Layanan dikelompokkan berdasarkan izin menyimpan gambar NSFW. Dukungan menampilkan gambar eksternal dan izin mengunggah konten NSFW adalah dua hal terpisah.</p>
+<p>Daftar ini merupakan <strong>draf berdasarkan pengalaman pengguna</strong> (13 September 2026). Belum semua entri diperiksa terhadap kebijakan resmi terbaru. “Diizinkan” tetap memiliki batasan jenis konten.</p>
+<h4 id="nsfw-yes" class="level-3">Gambar NSFW diizinkan</h4>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabel, gulir ke samping jika perlu"><table>
+<thead>
+<tr>
+<th>Layanan</th>
+<th>Status yang dilaporkan</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Catbox (<code>catbox.moe</code>)</td>
+<td>Diizinkan</td>
+<td>Berbeda dari Litterbox yang bersifat sementara.</td>
+</tr>
+<tr>
+<td>Image Chest (<code>imgchest.com</code>)</td>
+<td>Diizinkan</td>
+<td>Ketentuan konten dan penayangan eksternal perlu diperiksa.</td>
+</tr>
+<tr>
+<td><a href="https://igx.kr/" target="_blank" rel="noopener noreferrer">IGX (<code>igx.kr</code>)</a></td>
+<td>Diizinkan menurut 먹물치킨</td>
+<td>Menurut laporan, gratis dengan proses pendaftaran. Situs <a href="https://igx.kr/" target="_blank" rel="noopener noreferrer">resmi</a> membuka pendaftaran uji alfa (diperiksa 17 September 2026). Batas gratis dan ketentuan NSFW belum dapat dipastikan dari informasi publik.</td>
+</tr>
+<tr>
+<td>ImgBB (<code>imgbb.com</code>)</td>
+<td><strong>Diizinkan sebagian</strong></td>
+<td>Ada contoh penggunaan NSFW. Cakupan izin perlu diperiksa.</td>
+</tr>
+<tr>
+<td>Postimages (<code>postimages.org</code>)</td>
+<td><strong>Diizinkan sebagian</strong></td>
+<td>Batas antara konten yang diizinkan dan dilarang perlu diperiksa.</td>
+</tr>
+<tr>
+<td>Imgbox (<code>imgbox.com</code>)</td>
+<td>Diizinkan</td>
+<td>Ketentuan konten dan penayangan eksternal perlu diperiksa.</td>
+</tr>
+<tr>
+<td>Pixhost (<code>pixhost.to</code>)</td>
+<td>Diizinkan</td>
+<td>Ketentuan konten dan penayangan eksternal perlu diperiksa.</td>
+</tr>
+<tr>
+<td>Freeimage.host (<code>freeimage.host</code>)</td>
+<td>Diizinkan · <strong>ada risiko terlihat publik</strong></td>
+<td>Gambar dilaporkan bisa muncul di tempat lain. Periksa jalur penyebaran dan pengaturan visibilitas.</td>
+</tr>
+<tr>
+<td>Upload.cc (<code>upload.cc</code>)</td>
+<td>Diizinkan</td>
+<td>Ketentuan konten dan penayangan eksternal perlu diperiksa.</td>
+</tr>
+<tr>
+<td>Imgpile (<code>imgpile.com</code>)</td>
+<td>Diizinkan</td>
+<td>Ketentuan konten dan penayangan eksternal perlu diperiksa.</td>
+</tr>
+<tr>
+<td>Cloudflare R2</td>
+<td>Diizinkan</td>
+<td>Saya gunakan sendiri. Klasifikasi ini hanya untuk R2.</td>
+</tr>
+<tr>
+<td>ITIMG.KR (<code>itimg.kr</code>)</td>
+<td>Diizinkan</td>
+<td>Izin resmi dilaporkan telah dikonfirmasi.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Bedakan Catbox dan Litterbox</strong></p>
+<p>Menurut informasi pengguna, litterbox.catbox.moe adalah penyimpanan sementara. Hindari untuk URL gambar obrolan cerita yang harus tetap tersedia. Masa penyimpanan akan ditambahkan setelah informasi resmi diperiksa.</p>
+<h5 id="itimg" class="level-4">ITIMG.KR — hosting gambar untuk obrolan cerita</h5>
+<p><a href="https://itimg.kr/" target="_blank" rel="noopener noreferrer">ITIMG.KR</a> adalah layanan hosting gambar obrolan AI dari 문커뮤니티 (Moon Community). URL gambarnya pendek. Paket berbayar mendukung SVG dinamis dengan teks dan bentuk yang berubah sesuai nilai di URL. Informasi publik diperiksa pada <strong>2026-09-13</strong>. <a href="https://itimg.kr/" target="_blank" rel="noopener noreferrer">Informasi resmi layanan</a></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabel, gulir ke samping jika perlu"><table>
+<thead>
+<tr>
+<th>Paket</th>
+<th>Penyimpanan</th>
+<th>Harga bulanan normal</th>
+<th>Harga bulanan yang diiklankan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Gratis</td>
+<td>10MB</td>
+<td>Gratis</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>5GB</td>
+<td>KRW 11,000</td>
+<td>KRW 8,800</td>
+</tr>
+<tr>
+<td>Premium</td>
+<td>10GB</td>
+<td>KRW 22,000</td>
+<td>KRW 17,600</td>
+</tr>
+</tbody></table></div>
+<p>Tabel harga resmi mencantumkan lalu lintas tanpa batas dan diskon langganan bulanan 20%. Di halaman yang sama masih tertera pemberitahuan pembayaran KRW 11.000 per bulan. Periksa jumlah akhir sebelum membayar. <a href="https://itimg.kr/" target="_blank" rel="noopener noreferrer">Harga resmi</a></p>
+<p><strong>Struktur URL pendek</strong></p>
+<p>Berikut contoh jalur berkas.</p>
+<pre><code class="language-text">https://itimg.kr/27/cb1.webp
+https://itimg.kr/27/a/tr.png
+                   └ folder / filename
+</code></pre>
+<p>Menurut catatan saya, 27 adalah ID penyimpanan berdasarkan urutan pendaftaran. Jika memakai folder, namanya muncul sebelum nama berkas. Contoh resmi juga memakai URL pendek dengan jalur angka diikuti nama berkas.<a href="https://itimg.kr/" target="_blank" rel="noopener noreferrer">Contoh penggunaan resmi</a></p>
+<p><strong>Pembayaran dan dukungan internasional</strong></p>
+<p>Berdasarkan pengalaman saya dan jawaban atas pertanyaan pembayaran, paket berbayar memerlukan kartu terbitan Korea. <strong>Dukungan pembayaran internasional direncanakan, tetapi waktunya belum ditentukan.</strong> Saya diberi tahu bahwa saya akan dihubungi saat pembayaran internasional tersedia. Jadwal publik dan syarat metode pembayaran belum dikonfirmasi. Ini tidak berarti kartu Korea diperlukan untuk mendaftar paket gratis.</p>
+<p><strong>Catatan penggunaan tambahan</strong></p>
+<ul>
+<li>Saat terakhir memakai layanan ini, saya melihat konversi WebP. Ketentuan konversi otomatis dan penyimpanan berkas asli saat ini belum dikonfirmasi.</li>
+<li>Menurut informasi yang saya terima, layanan ini dirintis pengelola LunaTalk dan pengguna berbayar bisa mendapat bantuan pembuatan SVG. Situs publik mengonfirmasi fitur SVG dinamis berbayar. Cakupan dan syarat bantuan pribadi masih perlu diperiksa.</li>
+</ul>
+<p><strong>Alasan pengelompokan</strong></p>
+<p><strong>Hosting gambar NSFW diizinkan.</strong> Informasi ini berdasarkan konfirmasi izin resmi yang saya peroleh pada 13 September 2026. Lihat <a href="https://itimg.kr/terms" target="_blank" rel="noopener noreferrer">ketentuan layanan</a> untuk batasan unggahan terperinci.</p>
+<h5 id="r2" class="level-4">Cloudflare R2 — dari unggahan hingga URL publik</h5>
+<p>Saya memakai R2 saat gambar internal kadang gagal dimuat dalam pesan pembuka obrolan cerita. Kategori NSFW berdasarkan laporan penggunaan. Dokumentasi resmi di bawah membahas harga dan penyiapan.</p>
+<p><strong>Kuota gratis</strong></p>
+<p>Saat diperiksa pada 13 September 2026, penyimpanan Standard mencakup <strong>10 GB-month</strong> penyimpanan gratis per bulan, setara dengan menyimpan 10 GB selama sebulan penuh. Termasuk satu juta operasi Kelas A dan sepuluh juta operasi Kelas B tiap bulan tanpa biaya transfer keluar ke internet. Pemakaian di atas kuota bisa dikenai biaya. Kuota ini tidak berlaku untuk Infrequent Access. <a href="https://developers.cloudflare.com/r2/pricing/" target="_blank" rel="noopener noreferrer">Harga resmi R2</a></p>
+<p>Saat memulai, saya mendaftarkan dan memverifikasi kartu pembayaran. Selama penggunaan saya tidak merasakan jeda berarti.</p>
+<p><strong>Coba dengan URL publik</strong></p>
+<ol>
+<li>Buat bucket R2 sebagai wadah penyimpanan.</li>
+<li>Unggah gambar yang ingin ditampilkan.</li>
+<li>Di bucket, buka Settings → Public Development URL → Enable.</li>
+<li>Baca pemberitahuan akses publik lalu aktifkan untuk mendapat URL r2.dev. Berkas di bucket akan dapat diakses lewat internet.</li>
+<li>Tambahkan jalur gambar dan nama berkas ke URL.</li>
+</ol>
+<pre><code class="language-text">https://pub-example-id.r2.dev/folder/A01.webp
+</code></pre>
+<p>Ini hanya contoh alamat.</p>
+<p>Menurut dokumentasi resmi, r2.dev ditujukan <strong>untuk pengembangan dan pengujian</strong>. Cloudflare menyarankan domain khusus untuk penggunaan produksi. Anda bisa memilih alamat sendiri dan memakai fitur seperti cache. Saya belum pernah memasang domain khusus sendiri. <a href="https://developers.cloudflare.com/r2/buckets/public-buckets/" target="_blank" rel="noopener noreferrer">Bucket publik dan domain khusus</a></p>
+<p><strong>Kapan perlu mengubah CORS Policy?</strong></p>
+<p>Menampilkan gambar biasa umumnya tidak memerlukan konfigurasi CORS tambahan. Jika kode halaman membaca berkas dari asal lain lewat JavaScript atau mengambil piksel dari kanvas, gambar pun bisa memerlukan CORS. Penentunya adalah <strong>cara mengambil dan menggunakan berkas</strong>. Jika perlu, atur situs dan metode permintaan yang diizinkan di <code>Settings</code> → <code>CORS Policy</code>. <a href="https://developers.cloudflare.com/r2/buckets/cors/" target="_blank" rel="noopener noreferrer">Dokumentasi CORS R2</a></p>
+<h4 id="nsfw-no" class="level-3">Gambar NSFW dilarang</h4>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabel, gulir ke samping jika perlu"><table>
+<thead>
+<tr>
+<th>Layanan</th>
+<th>Status yang dilaporkan</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Imgur</td>
+<td>Dilarang</td>
+<td>Cakupan persis kebijakan terbaru perlu diperiksa.</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td>Dilarang</td>
+<td>Berdasarkan informasi penggunaan yang diterima, hindari untuk hosting NSFW.</td>
+</tr>
+</tbody></table></div>
+<h4 id="nsfw-unknown" class="level-3">Status NSFW belum jelas</h4>
+<p>Belum ada layanan dalam kategori ini. Layanan dengan cakupan izin yang belum jelas akan dicatat secara terpisah.</p>
+<h4 id="note-16" class="level-3">Pengamatan dari Jepang</h4>
+<p>Dalam contoh penggunaan di Jepang, kombinasi <strong>Catbox + Twitter (X) + server pribadi</strong> sering saya jumpai. Ini pengamatan pribadi, bukan survei umum, rekomendasi menyimpan gambar jangka panjang di Twitter (X), atau jaminan keandalan. Server pribadi juga bergantung pada pengaturan penyimpanan dan pengelolaannya.</p>
+</article>
+<section class="feedback" id="feedback" aria-labelledby="feedback-title"><h2 id="feedback-title">Koreksi dan masukan</h2><p>Beri tahu saya jika ada kesalahan atau informasi yang perlu diperbarui.</p><a class="feedback-link" href="https://github.com/BurnFrozenTuna/Fish_In_the_Toolbox/issues" target="_blank" rel="noopener noreferrer">Kirim koreksi atau masukan ↗</a><p class="translation-note">Saya memakai bantuan model bahasa untuk menerjemahkan naskah Korea. Maaf jika ada bagian yang janggal atau kurang jelas. Silakan beri tahu saya!</p></section>
+<section class="contributors" id="contributors" aria-labelledby="contributors-title"><h2 id="contributors-title">Terima kasih kepada</h2><p><a href="https://rplay.live/c/mukchi" target="_blank" rel="noopener noreferrer">먹물치킨</a> — Berbagi informasi tentang hosting gambar IGX, penggunaan gratis, dukungan NSFW, dan pendaftaran.</p></section>
+<section class="guide-portal" id="se-guide" aria-labelledby="se-guide-title"><h2 id="se-guide-title">🧩 Ingin mencobanya langsung?</h2><p>Panduan tidak resmi terpisah membahas kanvas StoryEngine, dari menghubungkan simpul hingga mengatur karakter dan gambar.</p><a href="https://burnfrozentuna.github.io/SE_Guide/" target="_blank" rel="noopener noreferrer">Buka panduan SE (Inggris) ↗</a></section>
+<footer class="end-note">Catatan kerja · Frozen_Tuna <a href="#top">Kembali ke atas ↑</a></footer></main></div>
+<a class="fish-sign" href="https://storyengine.live/c/frozen_tuna" target="_blank" rel="noopener noreferrer" aria-label="Buka halaman obrolan cerita Frozen_Tuna"><span class="fish-sign-tip">🐟 Catatan oleh <b>Frozen_Tuna</b> 🐟</span><span class="fish-sign-emoji" aria-hidden="true">🐟</span></a>
+<script>const links=[...document.querySelectorAll('.nav-item')];
+const targets=links.map(link=>({link,el:document.querySelector(link.getAttribute('href'))}));
+let pending=false;
+function markCurrent(){pending=false;let current=targets[0];for(const target of targets){if(target.el.getBoundingClientRect().top<=110)current=target;}for(const target of targets){const active=target===current;target.link.classList.toggle('active',active);if(active)target.link.setAttribute('aria-current','location');else target.link.removeAttribute('aria-current');}}
+addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(markCurrent)}},{passive:true});
+addEventListener('resize',markCurrent);markCurrent();
+document.querySelectorAll('.mobile-toc a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('.mobile-toc').open=false}));
+function syncLanguageLinks(){for(const a of document.querySelectorAll('.language-tab')){const url=new URL(a.getAttribute('href'),location.href);url.hash=location.hash;a.href=url.href;}}
+addEventListener('hashchange',syncLanguageLinks);syncLanguageLinks();
+document.querySelectorAll('.language-tab').forEach(a=>a.addEventListener('click',()=>{
+ if(window.scrollY<80)return;
+ const headings=[...document.querySelectorAll('article h2[id],article h3[id],article h4[id],article h5[id],#feedback')].filter(el=>el.getClientRects().length);
+ let current;for(const h of headings){if(h.getBoundingClientRect().top<=110)current=h;}
+ if(current){const url=new URL(a.href);url.hash=current.id;a.href=url.href;}
+}));
+function revealHash(){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const el=document.getElementById(id);if(!el)return;let parent=el.parentElement,changed=false;while(parent){if(parent.tagName==='DETAILS'&&!parent.open){parent.open=true;changed=true;}parent=parent.parentElement;}if(changed)el.scrollIntoView();}
+addEventListener('hashchange',revealHash);revealHash();
+</script></body></html>

@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fish In the Toolbox — 工作筆記</title><meta name="description" content="GPT 文字設計、背景、Q 版角色排列與外部圖片載入實作筆記。"><meta name="author" content="Frozen_Tuna"><meta name="color-scheme" content="dark">
+<link rel="alternate" hreflang="ko" href="../legacy.html">
+<link rel="alternate" hreflang="en" href="../en/legacy.html">
+<link rel="alternate" hreflang="ja" href="../ja/legacy.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --bg3: #1c2330;
+    --border: #30363d;
+    --border-bright: #444c56;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --text-dim: #484f58;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --accent3: #d2a8ff;
+    --accent4: #ffa657;
+    --accent5: #ff7b72;
+    --tag-bg: #1f3048;
+    --tag-text: #79c0ff;
+    --code-bg: #161b22;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* layout */
+  .shell {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* sidebar */
+  .sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 32px 0 40px;
+  }
+
+  .sidebar-logo {
+    padding: 0 24px 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .sidebar-logo .product {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .sidebar-logo .title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .sidebar-logo .subtitle {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  .nav-section {
+    padding: 8px 0;
+  }
+
+  .nav-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 8px 24px 4px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 24px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.15s, background 0.15s;
+    border-left: 2px solid transparent;
+  }
+
+  .nav-item:hover {
+    color: var(--text);
+    background: rgba(255,255,255,0.04);
+  }
+
+  .nav-item.active {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background: rgba(88,166,255,0.06);
+  }
+
+  .nav-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* main */
+  .main {
+    flex: 1;
+    min-width: 0;
+    padding: 48px 60px 80px;
+    max-width: 860px;
+  }
+
+  /* page header */
+  .page-header {
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-header .eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .page-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  .page-header .desc {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  /* sections */
+  .section {
+    margin-bottom: 56px;
+  }
+
+  .section-anchor {
+    display: block;
+    position: relative;
+    top: -80px;
+    visibility: hidden;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .section-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .section p {
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    line-height: 1.8;
+  }
+
+  .section p strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* callout */
+  .callout {
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .callout-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  .callout.info { background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.2); color: #9ecbff; }
+  .callout.tip  { background: rgba(63,185,80,0.08);  border: 1px solid rgba(63,185,80,0.2);  color: #85e89d; }
+  .callout.warn { background: rgba(255,166,87,0.08); border: 1px solid rgba(255,166,87,0.2); color: #ffb86c; }
+
+  /* node cards */
+  .node-grid {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .node-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    transition: border-color 0.15s;
+  }
+
+  .node-card:hover { border-color: var(--border-bright); }
+
+  .node-card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .node-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  .node-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .node-card-desc {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* field table */
+  .field-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 13.5px;
+  }
+
+  .field-table th {
+    text-align: left;
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .field-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid rgba(48,54,61,0.5);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+
+  .field-table tr:last-child td { border-bottom: none; }
+
+  .field-table .field-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--accent3);
+    white-space: nowrap;
+  }
+
+  .field-table .field-desc { color: var(--text-muted); }
+
+  /* code block */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: #c9d1d9;
+    overflow-x: auto;
+    margin: 16px 0;
+    white-space: pre;
+  }
+
+  .code-block .cm { color: var(--text-dim); }
+  .code-block .kw { color: var(--accent5); }
+  .code-block .st { color: var(--accent2); }
+  .code-block .nm { color: var(--accent3); }
+  .code-block .vl { color: var(--accent4); }
+
+  /* flow diagram */
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 20px 0;
+  }
+
+  .flow-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .flow-box {
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    color: var(--text-dim);
+    font-size: 16px;
+  }
+
+  .flow-down {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .flow-down-arrow {
+    color: var(--text-dim);
+    font-size: 18px;
+    line-height: 1.2;
+    padding: 2px 0;
+  }
+
+  /* arch diagram */
+  .arch {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .arch-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .arch-row:last-child { border-bottom: none; }
+
+  .arch-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    width: 90px;
+    flex-shrink: 0;
+  }
+
+  .arch-content {
+    flex: 1;
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+
+  .arch-content strong { color: var(--text); font-weight: 600; }
+
+  /* tag chip */
+  .chip {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    padding: 1px 7px;
+    border-radius: 4px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    margin: 1px 2px;
+    white-space: nowrap;
+  }
+
+  .chip.green { background: rgba(63,185,80,0.1); color: #85e89d; }
+  .chip.purple { background: rgba(210,168,255,0.1); color: var(--accent3); }
+  .chip.orange { background: rgba(255,166,87,0.1); color: var(--accent4); }
+  .chip.red { background: rgba(255,123,114,0.1); color: var(--accent5); }
+
+  /* divider */
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 40px 0;
+  }
+
+  /* scroll */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 3px; }
+
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    .main { padding: 32px 24px 60px; }
+  }
+
+  /* ── screenshots ── */
+  .shot { margin: 22px 0 26px; }
+  .shot img {
+    display: block; width: 100%; height: auto;
+    border: 1px solid var(--border-bright);
+    border-radius: 10px;
+    background: var(--bg2);
+    box-shadow: 0 6px 22px rgba(0,0,0,0.35);
+  }
+  .shot figcaption {
+    margin-top: 9px; font-size: 12.5px; line-height: 1.6;
+    color: var(--text-dim); padding-left: 2px;
+  }
+  .shot figcaption b { color: var(--text-muted); font-weight: 600; }
+  .shot.narrow img { max-width: 620px; }
+
+  /* ── language tabs ── */
+  .lang-tabs { display: flex; gap: 6px; margin: 4px 0 20px; }
+  .lang-tabs a {
+    flex: 1; text-align: center; font-size: 12px; font-weight: 600;
+    padding: 7px 0; border-radius: 7px; text-decoration: none;
+    color: var(--text-muted); background: var(--bg3);
+    border: 1px solid var(--border-bright); transition: all 0.15s ease;
+  }
+  .lang-tabs a:hover { color: var(--text); }
+  .lang-tabs a.active {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+
+  .shot-row { display: flex; gap: 16px; margin: 20px 0; flex-wrap: wrap; }
+  .shot-row .shot { flex: 1; min-width: 240px; margin: 0; }
+  @media (max-width: 560px) { .shot-row { flex-direction: column; } }
+
+.fish-sign { position: fixed; bottom: 18px; right: 20px; z-index: 50; display: flex; align-items: center; gap: 8px; text-decoration: none; user-select: none; cursor: pointer; }
+  .fish-sign-tip { font-size: 12px; line-height: 1.4; color: var(--text-muted); background: var(--bg3); border: 1px solid var(--border-bright); padding: 6px 11px; border-radius: 999px; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,0.35); opacity: 0; transform: translateX(8px); transition: opacity 0.22s ease, transform 0.22s ease; pointer-events: none; }
+  .fish-sign-tip b { color: var(--accent3); font-weight: 600; }
+  .fish-sign-emoji { font-size: 26px; opacity: 0.55; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)); transition: opacity 0.22s ease, transform 0.22s ease; }
+  .fish-sign:hover .fish-sign-tip { opacity: 1; transform: translateX(0); }
+  .fish-sign:hover .fish-sign-emoji { opacity: 1; transform: translateY(-2px) scale(1.08); }
+
+:root { --text-muted:#a0acbc; --text-dim:#96a2b2; }
+html{scroll-behavior:smooth;scroll-padding-top:32px}
+body{font-size:16px;line-height:1.85;overflow-wrap:break-word}
+.shell{max-width:1600px;margin:0 auto}
+.sidebar{width:272px;padding-top:35px}
+.brand{display:block;color:var(--text);text-decoration:none;font-size:23px;font-weight:700;line-height:1.3;margin-top:12px;letter-spacing:-.7px}
+.brand span{font-size:23px}.edition{font-size:13px;color:var(--text-muted);margin-top:16px}
+.nav-label.group{display:block;font-size:14px;letter-spacing:0;text-transform:none;color:#d2dbe7;text-decoration:none;line-height:1.7;margin:8px 0}
+.alias{font-size:12px;color:var(--text-muted);display:block}.nav-item{font-size:15px;padding-top:9px;padding-bottom:9px}.blue{background:var(--accent)}.green{background:var(--accent2)}.purple{background:var(--accent3)}.orange{background:var(--accent4)}
+.subnav{display:flex;gap:12px;padding:8px 25px 4px;font-size:12px}.subnav a{color:var(--text-muted);text-decoration:none}.subnav a:hover{color:var(--accent)}
+.sidebar-footer{margin:32px 24px;border-top:1px solid var(--border);padding-top:22px;color:var(--text-muted);font-size:13px}
+.main{padding:48px 64px 80px;max-width:1120px;min-width:0;flex:1;width:calc(100% - 272px)}
+.page-intro{padding-bottom:34px;border-bottom:1px solid var(--border);margin-bottom:42px}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--accent);font-weight:700;margin-bottom:14px}
+.page-intro h1{font-size:clamp(29px,3vw,40px);letter-spacing:-1.2px;line-height:1.3;margin-bottom:18px}
+.page-intro>p:not(.eyebrow){color:#b5c0cf;font-size:16px;line-height:1.9}
+.language-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 27px}
+.language-tab{display:inline-block;border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:14px;font-weight:500;text-decoration:none;color:var(--text-muted);background:var(--bg2);min-height:40px}
+.language-tab:hover{border-color:var(--accent);color:var(--text)}.language-tab.selected{border-color:var(--accent);color:#b6d9ff;background:#152c47}
+.feedback{border-top:1px solid var(--border);margin-top:55px;padding-top:30px}.feedback h2{font-size:20px;line-height:1.6;margin-bottom:12px}.feedback p{margin-bottom:15px;color:#bdc8d7}.feedback-link{display:inline-block;color:#a4cfff;border:1px solid #365575;border-radius:6px;padding:8px 15px;text-decoration:none;font-size:14px}.feedback-link:hover{background:#152c47}.feedback .translation-note{margin-top:23px;font-size:14px;line-height:1.9;color:var(--text-muted)}
+html[lang="ja"] body{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif}html[lang="en"] body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+html[lang="en"] .nav-item,html[lang="ja"] .nav-item{line-height:1.6}
+.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:23px}.meta span{font-size:12px;border:1px solid var(--border);padding:2px 10px;border-radius:5px;color:var(--text-muted)}
+article h2.level-1{font-size:26px;line-height:1.5;letter-spacing:-.6px;margin:65px 0 21px;padding-top:30px;border-top:1px solid var(--border)}
+article h2.level-1:first-child{margin-top:0;padding-top:0;border:0}
+article h3.level-2{font-size:24px;line-height:1.45;letter-spacing:-.5px;margin:50px 0 21px;padding-left:14px;border-left:4px solid var(--accent)}
+#background{border-color:var(--accent2)}#chibi{border-color:var(--accent3)}#principle,#format,#services{border-color:var(--accent4)}
+article h4{font-size:18px;margin:30px 0 13px;line-height:1.6}article h5{font-size:19px;color:var(--accent);margin:38px 0 16px;line-height:1.65}
+article p{margin:0 0 18px}article ul,article ol{margin:0 0 22px;padding-left:24px}article li{margin:7px 0}article strong{font-weight:700;color:#f0f5fc}
+article a{color:#79b8ff;text-underline-offset:4px;word-break:break-word}
+article pre{font-family:'JetBrains Mono',Consolas,monospace;font-size:13px;line-height:1.8;background:#111823;border:1px solid var(--border);border-radius:8px;padding:22px 24px;overflow:auto;margin:22px 0;white-space:pre;max-width:100%;tab-size:2}
+article pre code{padding:0;background:none;color:#cbd9eb;font-size:inherit;white-space:pre}
+article :not(pre)>code{font-size:.87em;background:#202b3b;color:#bad7ff;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+article blockquote{border-left:3px solid var(--accent3);background:rgba(210,168,255,.055);padding:18px 22px;margin:22px 0;color:#c7d0df;border-radius:0 7px 7px 0}article blockquote p:last-child{margin:0}
+article figure{margin:28px 0 30px;border:1px solid var(--border);background:#161b22;border-radius:10px;overflow:hidden}
+article figure img{display:block;width:100%;height:auto;margin:0;padding:0}article figure:first-of-type img{padding:18px}
+article figcaption{font-size:13px;line-height:1.8;color:var(--text-muted);padding:17px 20px;border-top:1px solid var(--border)}
+.table-scroll{width:100%;overflow-x:auto;margin:22px 0 28px;border:1px solid var(--border);border-radius:8px}article table{width:100%;border-collapse:collapse;font-size:14px;margin:0}article th{font-size:13px;background:#1c2532;color:#e1e8f1;text-align:left;font-weight:600;white-space:nowrap}article td,article th{padding:13px 15px;border-bottom:1px solid var(--border);vertical-align:top}article tr:last-child td{border-bottom:0}article td{min-width:100px}article td:last-child{min-width:220px}article td:first-child{min-width:125px}
+article details{margin:22px 0 32px;padding:0 20px;background:#141b26;border:1px solid var(--border);border-radius:8px}article summary{padding:14px 0;color:var(--text-muted);cursor:pointer;font-size:13px;line-height:1.7}article summary small{font-size:13px}article details[open]{padding-bottom:14px}article details[open] summary{border-bottom:1px solid var(--border);margin-bottom:20px}article details h4{font-size:17px}
+.fish-sign{right:22px;bottom:20px;padding:8px}.fish-sign:focus-visible .fish-sign-tip{opacity:1;transform:none}.fish-sign:focus-visible .fish-sign-emoji{opacity:1}.fish-sign-emoji{font-size:29px}.fish-sign-tip{font-size:12px}
+.skip{position:fixed;left:12px;top:-80px;z-index:100;background:var(--accent);color:#0d1117;padding:8px 14px}.skip:focus{top:12px}
+a:focus-visible,summary:focus-visible,.table-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.end-note{font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:24px;margin-top:55px;display:flex;justify-content:space-between;gap:20px;padding-right:36px}.end-note a{color:var(--accent);text-decoration:none}
+.mobile-toc{display:none}
+@media(max-width:1000px){.main{padding:36px 32px 70px}.sidebar{width:242px}.brand{font-size:21px}}
+@media(max-width:760px){.shell{display:block}.sidebar{display:none}.main{width:100%;padding:28px 20px 76px}.page-intro{margin-bottom:24px;padding-bottom:24px}.mobile-toc{display:block;border:1px solid var(--border);background:var(--bg2);border-radius:7px;padding:12px 16px;margin-bottom:32px;font-size:14px}.mobile-toc summary{cursor:pointer}.mobile-toc nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:15px}.mobile-toc a{color:var(--accent);text-decoration:none}article h2.level-1{font-size:23px;margin-top:46px}article h3.level-2{font-size:22px;margin-top:38px}article pre{padding:16px;font-size:12px}article details{padding-left:13px;padding-right:13px}article figure:first-of-type img{padding:9px}article figcaption{padding:13px 15px}.fish-sign{right:10px;bottom:12px}.fish-sign-tip{max-width:70vw;white-space:normal}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.guide-portal{margin:32px 0 20px;padding:22px 24px;border:1px solid #284d38;border-left:4px solid #3fb950;border-radius:10px;background:#101f19}.guide-portal h2{margin:0 0 10px;font-size:1.1rem;color:#7ee787}.guide-portal p{margin:0 0 12px}.guide-portal a{font-weight:700}.guide-portal small{display:block;margin-top:8px;color:#8b949e}
+.contributors{margin-top:32px;padding-top:24px;border-top:1px solid var(--border)}.contributors h2{font-size:1.1rem;margin:0 0 12px}.contributors p{font-size:.92rem;color:var(--text-muted)}.contributors a{color:var(--accent);font-weight:700}
+.tool-links{display:flex;flex-wrap:wrap;gap:12px 24px}.tool-links a{display:inline-block;border:1px solid #375a48;border-radius:8px;padding:10px 14px;background:#162b21}
+
+
+:root { --text-muted:#a0acbc; --text-dim:#96a2b2; }
+html{scroll-behavior:smooth;scroll-padding-top:32px}
+body{font-size:16px;line-height:1.85;overflow-wrap:break-word}
+.shell{max-width:1600px;margin:0 auto}
+.sidebar{width:272px;padding-top:35px}
+.brand{display:block;color:var(--text);text-decoration:none;font-size:23px;font-weight:700;line-height:1.3;margin-top:12px;letter-spacing:-.7px}
+.brand span{font-size:23px}.edition{font-size:13px;color:var(--text-muted);margin-top:16px}
+.nav-label.group{display:block;font-size:14px;letter-spacing:0;text-transform:none;color:#d2dbe7;text-decoration:none;line-height:1.7;margin:8px 0}
+.alias{font-size:12px;color:var(--text-muted);display:block}.nav-item{font-size:15px;padding-top:9px;padding-bottom:9px}.blue{background:var(--accent)}.green{background:var(--accent2)}.purple{background:var(--accent3)}.orange{background:var(--accent4)}
+.subnav{display:flex;gap:12px;padding:8px 25px 4px;font-size:12px}.subnav a{color:var(--text-muted);text-decoration:none}.subnav a:hover{color:var(--accent)}
+.sidebar-footer{margin:32px 24px;border-top:1px solid var(--border);padding-top:22px;color:var(--text-muted);font-size:13px}
+.main{padding:48px 64px 80px;max-width:1120px;min-width:0;flex:1;width:calc(100% - 272px)}
+.page-intro{padding-bottom:34px;border-bottom:1px solid var(--border);margin-bottom:42px}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--accent);font-weight:700;margin-bottom:14px}
+.page-intro h1{font-size:clamp(29px,3vw,40px);letter-spacing:-1.2px;line-height:1.3;margin-bottom:18px}
+.page-intro>p:not(.eyebrow){color:#b5c0cf;font-size:16px;line-height:1.9}
+.language-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 27px}
+.language-tab{display:inline-block;border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:14px;font-weight:500;text-decoration:none;color:var(--text-muted);background:var(--bg2);min-height:40px}
+.language-tab:hover{border-color:var(--accent);color:var(--text)}.language-tab.selected{border-color:var(--accent);color:#b6d9ff;background:#152c47}
+.feedback{border-top:1px solid var(--border);margin-top:55px;padding-top:30px}.feedback h2{font-size:20px;line-height:1.6;margin-bottom:12px}.feedback p{margin-bottom:15px;color:#bdc8d7}.feedback-link{display:inline-block;color:#a4cfff;border:1px solid #365575;border-radius:6px;padding:8px 15px;text-decoration:none;font-size:14px}.feedback-link:hover{background:#152c47}.feedback .translation-note{margin-top:23px;font-size:14px;line-height:1.9;color:var(--text-muted)}
+html[lang="ja"] body{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif}html[lang="en"] body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+html[lang="en"] .nav-item,html[lang="ja"] .nav-item{line-height:1.6}
+.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:23px}.meta span{font-size:12px;border:1px solid var(--border);padding:2px 10px;border-radius:5px;color:var(--text-muted)}
+article h2.level-1{font-size:26px;line-height:1.5;letter-spacing:-.6px;margin:65px 0 21px;padding-top:30px;border-top:1px solid var(--border)}
+article h2.level-1:first-child{margin-top:0;padding-top:0;border:0}
+article h3.level-2{font-size:24px;line-height:1.45;letter-spacing:-.5px;margin:50px 0 21px;padding-left:14px;border-left:4px solid var(--accent)}
+#background{border-color:var(--accent2)}#chibi{border-color:var(--accent3)}#principle,#format,#services{border-color:var(--accent4)}
+article h4{font-size:18px;margin:30px 0 13px;line-height:1.6}article h5{font-size:19px;color:var(--accent);margin:38px 0 16px;line-height:1.65}
+article p{margin:0 0 18px}article ul,article ol{margin:0 0 22px;padding-left:24px}article li{margin:7px 0}article strong{font-weight:700;color:#f0f5fc}
+article a{color:#79b8ff;text-underline-offset:4px;word-break:break-word}
+article pre{font-family:'JetBrains Mono',Consolas,monospace;font-size:13px;line-height:1.8;background:#111823;border:1px solid var(--border);border-radius:8px;padding:22px 24px;overflow:auto;margin:22px 0;white-space:pre;max-width:100%;tab-size:2}
+article pre code{padding:0;background:none;color:#cbd9eb;font-size:inherit;white-space:pre}
+article :not(pre)>code{font-size:.87em;background:#202b3b;color:#bad7ff;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+article blockquote{border-left:3px solid var(--accent3);background:rgba(210,168,255,.055);padding:18px 22px;margin:22px 0;color:#c7d0df;border-radius:0 7px 7px 0}article blockquote p:last-child{margin:0}
+article figure{margin:28px 0 30px;border:1px solid var(--border);background:#161b22;border-radius:10px;overflow:hidden}
+article figure img{display:block;width:100%;height:auto;margin:0;padding:0}article figure:first-of-type img{padding:18px}
+article figcaption{font-size:13px;line-height:1.8;color:var(--text-muted);padding:17px 20px;border-top:1px solid var(--border)}
+.table-scroll{width:100%;overflow-x:auto;margin:22px 0 28px;border:1px solid var(--border);border-radius:8px}article table{width:100%;border-collapse:collapse;font-size:14px;margin:0}article th{font-size:13px;background:#1c2532;color:#e1e8f1;text-align:left;font-weight:600;white-space:nowrap}article td,article th{padding:13px 15px;border-bottom:1px solid var(--border);vertical-align:top}article tr:last-child td{border-bottom:0}article td{min-width:100px}article td:last-child{min-width:220px}article td:first-child{min-width:125px}
+article details{margin:22px 0 32px;padding:0 20px;background:#141b26;border:1px solid var(--border);border-radius:8px}article summary{padding:14px 0;color:var(--text-muted);cursor:pointer;font-size:13px;line-height:1.7}article summary small{font-size:13px}article details[open]{padding-bottom:14px}article details[open] summary{border-bottom:1px solid var(--border);margin-bottom:20px}article details h4{font-size:17px}
+.fish-sign{right:22px;bottom:20px;padding:8px}.fish-sign:focus-visible .fish-sign-tip{opacity:1;transform:none}.fish-sign:focus-visible .fish-sign-emoji{opacity:1}.fish-sign-emoji{font-size:29px}.fish-sign-tip{font-size:12px}
+.skip{position:fixed;left:12px;top:-80px;z-index:100;background:var(--accent);color:#0d1117;padding:8px 14px}.skip:focus{top:12px}
+a:focus-visible,summary:focus-visible,.table-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.end-note{font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:24px;margin-top:55px;display:flex;justify-content:space-between;gap:20px;padding-right:36px}.end-note a{color:var(--accent);text-decoration:none}
+.mobile-toc{display:none}
+@media(max-width:1000px){.main{padding:36px 32px 70px}.sidebar{width:242px}.brand{font-size:21px}}
+@media(max-width:760px){.shell{display:block}.sidebar{display:none}.main{width:100%;padding:28px 20px 76px}.page-intro{margin-bottom:24px;padding-bottom:24px}.mobile-toc{display:block;border:1px solid var(--border);background:var(--bg2);border-radius:7px;padding:12px 16px;margin-bottom:32px;font-size:14px}.mobile-toc summary{cursor:pointer}.mobile-toc nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:15px}.mobile-toc a{color:var(--accent);text-decoration:none}article h2.level-1{font-size:23px;margin-top:46px}article h3.level-2{font-size:22px;margin-top:38px}article pre{padding:16px;font-size:12px}article details{padding-left:13px;padding-right:13px}article figure:first-of-type img{padding:9px}article figcaption{padding:13px 15px}.fish-sign{right:10px;bottom:12px}.fish-sign-tip{max-width:70vw;white-space:normal}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.guide-portal{margin:32px 0 20px;padding:22px 24px;border:1px solid #284d38;border-left:4px solid #3fb950;border-radius:10px;background:#101f19}.guide-portal h2{margin:0 0 10px;font-size:1.1rem;color:#7ee787}.guide-portal p{margin:0 0 12px}.guide-portal a{font-weight:700}.guide-portal small{display:block;margin-top:8px;color:#8b949e}
+.contributors{margin-top:32px;padding-top:24px;border-top:1px solid var(--border)}.contributors h2{font-size:1.1rem;margin:0 0 12px}.contributors p{font-size:.92rem;color:var(--text-muted)}.contributors a{color:var(--accent);font-weight:700}
+.tool-links{display:flex;flex-wrap:wrap;gap:12px 24px}.tool-links a{display:inline-block;border:1px solid #375a48;border-radius:8px;padding:10px 14px;background:#162b21}
+</style><style>.languages,.topbar,.language-tabs,nav{flex-wrap:wrap}.languages{max-width:100%}.languages a{white-space:nowrap}html:lang(zh-TW) body{word-break:normal;overflow-wrap:anywhere}html:lang(zh-TW) .community-banner small{display:block;text-align:center;color:#d4ecff}</style><link rel="alternate" hreflang="zh-TW" href="../zh-TW/legacy.html"></head><body><a class="skip" href="#content">跳到主要內容</a>
+<div class="shell"><aside class="sidebar" aria-label="頁面目錄"><div class="sidebar-logo"><div class="product">Frozen_Tuna 的筆記</div><a class="brand" href="#top">Fish In<br>the Toolbox <span>🐟</span></a><div class="edition">繁體中文（台灣）· 工作筆記</div></div>
+<nav><div class="nav-section"><a class="nav-label group" href="#gpt">請 GPT 幫忙</a><a class="nav-item" href="#typography"><span class="nav-dot blue"></span>文字設計</a><a class="nav-item" href="#background"><span class="nav-dot green"></span>背景</a><a class="nav-item" href="#chibi"><span class="nav-dot purple"></span>Q 版角色排列</a></div><div class="nav-section"><a class="nav-label group" href="#external">從平台外部<br>載入圖片 <span class="alias">（外部圖片）</span></a><a class="nav-item" href="#principle"><span class="nav-dot orange"></span>運作原理</a><a class="nav-item" href="#format"><span class="nav-dot orange"></span>圖片語法</a><a class="nav-item" href="#services"><span class="nav-dot orange"></span>圖片託管服務</a><div class="subnav"><a href="#nsfw-yes">允許</a><a href="#nsfw-no">不允許</a><a href="#nsfw-unknown">尚未確認</a></div></div></nav><div class="sidebar-footer">把實作心得整理在這裡，<br>需要時就能拿來用。</div></aside>
+<main id="content" class="main"><header id="top" class="page-intro"><a id="tool-home-link" href="index.html#tools" style="display:inline-block;margin-bottom:20px;padding:10px 16px;border:1px solid #5f8b9d;border-radius:10px;color:#7ee7d6">← 返回工具箱</a><nav class="language-tabs" aria-label="選擇語言"><a class="language-tab" href="../legacy.html" hreflang="ko" lang="ko">한국어</a><a class="language-tab" href="../en/legacy.html" hreflang="en" lang="en">English</a><a class="language-tab" href="../ja/legacy.html" hreflang="ja" lang="ja">日本語</a><a class="language-tab selected" href="../zh-TW/legacy.html" lang="zh-TW" hreflang="zh-TW" aria-current="page">繁體中文（台灣）</a></nav><p class="eyebrow">AI、視覺設計與圖片託管</p><h1>Fish In the Toolbox</h1><p>這個頁面沒有什麼宏大的目標。只是有些想分享的內容，放進 StoryEngine 指南不太合適，就整理在這裡了。<br>希望能多幫到一個人也好。</p><div class="meta"><span>English</span><span>觀察與實作心得</span><span>2026.09.13</span></div></header>
+<section class="guide-portal" id="tools" aria-labelledby="tools-title"><h2 id="tools-title">🧰 立即使用工具</h2><p>移除 PNG 中繼資料、轉成 WebP，或壓縮 WebP 動圖。全程在瀏覽器內處理，不上傳伺服器。</p><div class="tool-links"><a href="../tools/png-to-webp/index.html?lang=zh-TW">開啟 PNG 轉 WebP 工具 ↗</a><a href="../tools/webp-5mb/index.html?lang=zh-TW">將 WebP 動圖壓到 5 MB 以內 ↗</a><a href="../tools/background-remover/index.html?lang=zh-TW">圖片去背 ↗</a><a href="../tools/animation-maker/index.html?lang=zh-TW">製作動圖 ↗</a><a href="../tools/mosaic-brush/index.html?lang=zh-TW">馬賽克與模糊 ↗</a><a href="../tools/intro-maker/index.html?lang=zh-TW">製作片頭影片 ↗</a></div></section>
+<details class="mobile-toc"><summary>瀏覽目錄</summary><nav><a href="#typography">文字設計</a><a href="#background">背景</a><a href="#chibi">Q 版角色排列</a><a href="#principle">運作原理</a><a href="#format">圖片語法</a><a href="#services">圖片託管服務</a></nav></details><article><h2 id="gpt" class="level-1">請 GPT 幫忙</h2>
+<p>這些筆記分享我如何整理文字設計、背景及 Q 版角色排列的需求。以下是我在實作中覺得比較容易說清楚想法的寫法。</p>
+<p>圖片生成沒有固定答案，結果也會變化。以下是實作觀察與範例，請依需求調整措辭和條件。</p>
+<h3 id="typography" class="level-2">文字設計</h3>
+<p>除了提供文案，把正確文字、換行、版面、字型及裝飾限制分開說明，會更容易檢查成果。</p>
+<h4 id="note-1" class="level-3">先決定哪些事？</h4>
+<ul>
+<li><strong>確切文字：</strong> 完整寫出圖片中要出現的文字。</li>
+<li><strong>行數與區塊：</strong> 標明換行處和要放大的詞。</li>
+<li><strong>優先順序：</strong> 決定要先看到文字還是搭配的角色。</li>
+<li><strong>字體設計：</strong> 指定填色、外框、粗細和可接受的變形程度。</li>
+<li><strong>裝飾：</strong> 除了種類，也限制數量或密度。</li>
+<li><strong>保持原文：</strong> 要求不要改字或額外加字。</li>
+</ul>
+<h4 id="note-2" class="level-3">基本提示詞</h4>
+<details class="code-example"><summary>查看文字設計提示詞</summary><p>文字優先，清楚易讀，裝飾為輔。第一行寫 Welcome，第二行寫 Library，兩行置中並留足間距。白色填滿、淺綠外框、粗圓貼紙字，搭配偶像應援牌風格。字外只加少量音符、星光與愛心，不要緞帶或裝飾框，減弱光暈和陰影。背景透明，英文須完全照原文，不可改拼法或增加文字。</p><pre><code class="language-text"># Typography Priority
+* text is the primary focal point
+* maintain high legibility
+* decorative elements remain secondary
+
+# Text Content
+First line: `Welcome`
+Second line: `Library`
+
+# Layout
+* centered two-line composition
+* first line above second line
+* clear spacing between lines
+* no overlapping decorations
+
+# Letter Style
+* white fill
+* light green outline
+* bold rounded sticker lettering
+* clean readable shapes
+
+# Decoration
+* idol fan-sign sticker atmosphere
+* a few small music notes, sparkles, and hearts
+* keep decorations sparse and outside the lettering
+* no extra ribbons or decorative frames
+* restrained glow and drop shadows
+
+# Background
+* transparent background
+
+# Text Preservation
+* keep all English text exactly as written
+* do not alter spelling
+* do not add extra letters or words
+</code></pre></details>
+<h4 id="note-3" class="level-3">把長標題拆成視覺區塊</h4>
+<p>長句分行並劃分強調區塊後，通常更容易閱讀。例如：</p>
+<details class="code-example"><summary>查看文字區塊配置</summary><pre><code class="language-text">[ GPT한테      ] [ 짬때리기 ]
+[ 비주얼라이즈 ] [          ]
+</code></pre></details>
+<p>左邊兩行，右邊放一個跨兩行高度的大字組。使用一種主色和一種強調色，字外只放少量裝飾。為了對照下方實際成果，這裡保留韓文原文。</p>
+<figure><img loading="lazy" decoding="async" src="../assets/images/typography-block-example.png" alt="韓文貼紙字，左邊兩行白字，右邊是大型黃綠色文字"><figcaption>這是我的實作範例。左邊兩行和右邊大字構成一組，星星和愛心位於文字外側。這張圖用來示範區塊配置，並未完全符合每項裝飾限制。</figcaption></figure>
+<h4 id="note-4" class="level-3">生成後如何調整</h4>
+<p>即使文字和換行正確，有時仍會出現緞帶、光暈、大面積陰影或額外圖示。除了指定裝飾種類，也可要求「少量」、「只放在文字外圍」或「不要讓整體輪廓向外擴張太多」。</p>
+<p>強烈的造型或過多色彩有時會讓字本身變成裝飾。若不易閱讀，先減少裝飾和顏色，再核對文字。即使要求保留原文，最後也要自己檢查有沒有錯字。</p>
+<h3 id="background" class="level-2">背景</h3>
+<p>描述背景時，除了地名，我會分別說明視角、景深、光線和細節密度。這裡只談背景，不涉及角色外觀、服裝或姿勢。</p>
+<h4 id="note-5" class="level-3">先簡短記下場景</h4>
+<p>先用自己熟悉的語言簡述場景，需要時再分項展開。下方的地點和顏色都可以替換。</p>
+<details class="code-example"><summary>查看背景簡記</summary><p>用途為日後疊加文字或圖片。入夜時分，視線沿著安靜的鄉間上坡路平視。前、中、遠景清楚分開，越遠對比和飽和度越低。採現代動畫風、平塗和簡單賽璐璐陰影。地平線附近偏紫，天空往上漸暗。柔和天光，左方遠處一盞路燈。周圍景物稀疏，中間留白，不加路燈、裝飾燈或強光。</p><pre><code class="language-text">Purpose: background for adding text or an image later
+Place: a quiet uphill rural road
+Time: early night
+Viewpoint: eye-level view along the road
+Space: separate foreground, midground, and background; reduce contrast and saturation with distance
+Style: modern anime look, flat colors, simple cel shading
+Sky: purple near the horizon, darker toward the top
+Light: soft ambient sky light, one distant streetlight on the left
+Density: sparse surroundings, no clutter in the center
+Limits: no extra streetlights, decorative lighting, or strong glow
+</code></pre></details>
+<h4 id="note-6" class="level-3">如何整理需求</h4>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格，可左右捲動"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>建議說明的內容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>用途與構圖</td>
+<td>風景是主角還是其他元素的背景？哪些區域要留白？</td>
+</tr>
+<tr>
+<td>地點與時間</td>
+<td>地形、建築物與物件位置、時段、氛圍</td>
+</tr>
+<tr>
+<td>鏡頭</td>
+<td>視線高度、俯仰角、觀看方向、距離和透視強度</td>
+</tr>
+<tr>
+<td>空間</td>
+<td>前景、中景、背景，以及大小、對比和飽和度隨距離的變化</td>
+</tr>
+<tr>
+<td>風格</td>
+<td>年代、線條、平塗、賽璐璐上色與表面細節</td>
+</tr>
+<tr>
+<td>光線</td>
+<td>主光和環境光的作用、可見人造光源的數量與位置、額外光效限制</td>
+</tr>
+<tr>
+<td>色彩</td>
+<td>主色、強調色、明暗對比與遠景飽和度</td>
+</tr>
+<tr>
+<td>動態</td>
+<td>風向、風力，以及草木、布料等如何隨風變化</td>
+</tr>
+<tr>
+<td>材質</td>
+<td>粗糙程度、霧面或亮面，以及道路、牆面或水面的反光</td>
+</tr>
+<tr>
+<td>細節密度</td>
+<td>要保留的物件、留白區域，以及省略的裝飾和細節</td>
+</tr>
+</tbody></table></div>
+<h4 id="note-7" class="level-3">分清兩種透視</h4>
+<p><strong>幾何透視</strong> 決定空間的形狀，例如近大遠小、道路向遠方匯聚或建築物的排列。</p>
+<p><strong>大氣透視</strong> 藉由降低遠景對比和飽和度，或加入薄霧來表現深度。除了要求透視，也說明遠方看起來應該如何。</p>
+<h4 id="note-8" class="level-3">把風格和光線寫得更具體</h4>
+<p>除了動畫風格，也要交代年代、上色方式、陰影和表面細節。想要更平面的效果，可指定平塗、乾淨的賽璐璐上色和簡單的陰影形狀。</p>
+<p>請區分 <strong>一個主光源</strong> 和 <strong>畫面中只有一個可見的人造光源</strong>。若天光和路燈並存，請分別說明作用。若燈的數量很重要，請寫明「整個場景只能看見一個人造光源」，並檢查生成結果。</p>
+<h4 id="note-9" class="level-3">純背景提示詞</h4>
+<p>這個版本把原本的鄉間道路場景改為只生成背景。下方是相關的實作成果，無法確認修改後的提示詞與當時使用的版本完全相同。</p>
+<details class="code-example"><summary>查看背景提示詞</summary><p>只畫背景，不畫人物或角色。中央留白供日後疊圖。現代動畫風格、平塗、乾淨的賽璐璐上色、簡單陰影，減少表面紋理與筆觸。入夜的鄉間上坡路，周圍景物稀疏。地平線偏紫，天空向上漸暗。沿道路平視，透視適中，物件比例隨距離一致變化。前景物件少，前中遠景分明，遠處降低對比與飽和度，加一層薄霧。使用柔和天光，唯一可見的人造光源為左方遠處路燈，只照亮附近一小塊。陰影與反射符合光源，不加其他燈具或裝飾光，減少光暈與高光。中央對比柔和，乾燥路面和地面以霧面為主，只留些微反光。維持鄉間寧靜感，控制細節，中央不加裝飾。</p><pre><code class="language-text"># Purpose
+* background-only image, with no people or characters
+* leave a quiet central area for a later text or image overlay
+
+# Background
+## Art Style
+* modern anime style
+* flat coloring and clean cel shading
+* simple shadow shapes
+* restrained surface detail and reduced painterly rendering
+
+## Field Information
+* a quiet uphill rural road at early night
+* sparse countryside surroundings
+* purple near the horizon, with the sky darkening toward the top
+* one distant streetlight on the left
+
+## Spatial Structure
+* consistent perspective and object scale with distance
+* clear foreground, midground, and background separation
+* distant objects gradually lose contrast and saturation
+* subtle distance haze
+
+# Camera and Composition
+* eye-level view looking along the uphill road
+* moderate perspective
+* keep the central area uncluttered
+* sparse foreground objects
+
+# Lighting
+* soft ambient evening light from the sky
+* exactly one visible artificial light source in the entire scene:
+  the distant streetlight on the left
+* the streetlight casts a small, restrained pool of light nearby
+* shadows and reflections follow the stated lighting
+* no additional lamps, spotlights, or decorative light sources
+* restrained glow and highlights
+
+# Color
+* a controlled palette with purple near the horizon
+* restrained saturation in distant scenery
+* gentle contrast in the central overlay area
+
+# Material Response
+* the dry road and surrounding ground remain mostly matte
+* subtle reflections consistent with the scene lighting
+
+# Overall Direction
+* calm, quiet rural atmosphere
+* controlled environmental detail
+* keep the open central area free of added decorations
+</code></pre></details>
+<figure><img loading="lazy" decoding="async" src="../assets/images/rural-evening-background-example.png" alt="紫色夜空下的鄉間上坡路，左邊有一盞路燈，右邊是遠山和村莊"><figcaption>我的背景實作範例。請留意上坡路、左側路燈、紫色地平線和層層遠山。近處道路與遠景的對比不同。道路、植被和村莊仍有不少細節，若要減少，請分區說明。</figcaption></figure>
+<h4 id="note-10" class="level-3">生成後如何調整</h4>
+<ul>
+<li><strong>景物太多：</strong> 指出要簡化的區域，以及要省略的物件。</li>
+<li><strong>光源太多：</strong> 再次指定可見光源的數量和位置。</li>
+<li><strong>立體感或光澤太強：</strong> 描述想要的效果，例如簡單的陰影或霧面材質。</li>
+<li><strong>景深不清楚：</strong> 說明遠近景在大小、對比和飽和度上的差異。</li>
+<li><strong>加入風：</strong> 說明風向、風力，以及哪些環境元素會受影響。</li>
+</ul>
+<p>我習慣先寫出理想狀態，再針對經常過度生成的部分加上簡短限制。每次不必寫齊所有項目，從最重要的關係和限制開始就好。</p>
+<h3 id="chibi" class="level-2">Q 版角色排列</h3>
+<p>這裡著重多個 Q 版角色的位置和視線順序。實作時我發現，臉部和輪廓越醒目，位置不自然的地方就越明顯。</p>
+<h4 id="note-11" class="level-3">畫面焦點是什麼？</h4>
+<p>角色、文字、標誌和道具同時出現時，先決定要讓人第一眼看到什麼。</p>
+<p>以角色為主：</p>
+<details class="code-example"><summary>查看角色優先的提示詞</summary><p>以角色為主，文字居次，裝飾只作陪襯。讓角色輪廓成為最醒目的元素。</p><pre><code class="language-text"># Priority
+* characters are the primary focal point
+* text remains secondary
+* decorative elements remain supportive
+* character silhouettes remain the strongest visual elements
+</code></pre></details>
+<p>以文字為主：</p>
+<details class="code-example"><summary>查看文字優先的提示詞</summary><p>文字必須最先被看到。角色作為輔助裝飾，用角色位置引導視線看向文字。</p><pre><code class="language-text"># Priority
+* text is the primary focal point
+* characters function as supporting decoration
+* text must be the first element the viewer notices
+* character placement guides attention toward the text
+</code></pre></details>
+<h4 id="note-12" class="level-3">依角色人數安排版面</h4>
+<p>以下是我的實作起點，可依場景調整。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格，可左右捲動"><table>
+<thead>
+<tr>
+<th>人數</th>
+<th>位置</th>
+<th>預期視線順序</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2</td>
+<td>A 在左，B 在右</td>
+<td>A → B</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A 在上，B 在左下，C 在右下</td>
+<td>A → B → C</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A 在左上，B 在右上，C 在左下，D 在右下</td>
+<td>A → B → C → D</td>
+</tr>
+</tbody></table></div>
+<p>避免角色輪廓重疊過多，並指出第一眼應看到誰。四人時可先試 2×2 排列，或依場景指定對角線動線。</p>
+<p>三人版面的提示詞範例：</p>
+<details class="code-example"><summary>查看 Q 版角色排列提示詞</summary><p>三名 Q 版角色排成三角形。A 在上方，B 在左下，C 在右下，輪廓要清楚分開。先看見 A，接著是 B，再到 C。裝飾不能搶走角色的焦點。</p><pre><code class="language-text"># Layout
+* three chibi characters in a triangular composition
+* character A at the top
+* character B at the lower left
+* character C at the lower right
+* keep each character silhouette clearly separated
+
+# Reading Order
+* character A should be noticed first
+* the viewer&#39;s eye then moves to character B, then character C
+* keep decorative elements secondary to the characters
+</code></pre></details>
+<h4 id="note-13" class="level-3">生成後如何調整</h4>
+<p>若畫面熱鬧卻缺乏焦點，先檢查主次。第一眼要看到誰？接著看哪裡？文字是否打斷視線？</p>
+<h2 id="external" class="level-1">從平台外部載入圖片（外部圖片）</h2>
+<h3 id="principle" class="level-2">運作原理</h3>
+<p>先將圖片上傳到伺服器，再用託管網址顯示。儲存圖片的服務和顯示圖片的平台可以不同。</p>
+<p>流程為 <strong>上傳圖片 → 取得網址 → 用平台支援的圖片語法輸出網址 → 顯示圖片</strong>.</p>
+<p>可以用標籤設定選圖規則。這裡為了方便，用英文字母區分服裝或情境，用數字區分表情或道具。標籤是選圖用的識別碼，會對應到圖片網址。</p>
+<h3 id="format" class="level-2">圖片語法</h3>
+<p>支援 Markdown 圖片的環境可用下列語法。請把範例網址換成真正的圖片網址。標準 Markdown 不需在網址兩側加引號。</p>
+<pre><code class="language-markdown">![](https://example.com/images/A01.png)
+</code></pre>
+<p>例如用 A 表示外出服、01 表示微笑，讓 A01 對應這張圖。場景規則只要選代碼即可。檔名也可以用代碼，方便整理。</p>
+<details>
+<summary><small>進階玩家的應用範例</small></summary>
+
+<h4 id="note-14" class="level-3">換裝：結合場景狀態與表情</h4>
+<blockquote>
+<p><strong>自訂圖片呼叫格式的註冊功能僅限 Rplay、StoryEngine 和 RomanticPlay。</strong> 這個範例需要關閉部分功能後，自行註冊圖片呼叫格式。上述平台限制只針對這個選項，一般透過網址顯示外部圖片不受此限制。</p>
+</blockquote>
+<p>這是實際使用的範例。先依地點、時間與睡眠狀態選擇服裝，再加上表情編號組成圖片代碼。我在平台關閉部分功能並註冊自訂格式後加上選圖規則。原版輸出已註冊的 (tag:) 格式，實際設定依平台而異。</p>
+<p>不必每句都重選衣服。把服裝代碼 ENV 存在 HUD 的 🧷 情境摘要中，只在出門、回家、上床等狀態切換時重新判斷。NUM 代表表情或道具圖片。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格，可左右捲動"><table>
+<thead>
+<tr>
+<th>服裝代碼</th>
+<th>條件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>在住處外，無論時段都優先套用</td>
+</tr>
+<tr>
+<td>C</td>
+<td>在室內床上，睡著、快睡著或剛醒</td>
+</tr>
+<tr>
+<td>D</td>
+<td>在室內且清醒，時段為黃昏、夜間或黎明</td>
+</tr>
+<tr>
+<td>B</td>
+<td>在室內且清醒，時段為早上、中午或下午</td>
+</tr>
+</tbody></table></div>
+<p>依序判斷 <strong>A → C → D → B</strong>，符合第一項就停止。以下是我實際使用的原始指令，並非可執行的 C# 程式。提示詞中的韓文 HUD 標籤保留原樣。</p>
+<details class="code-example"><summary>查看完整換裝規則</summary><p>每段敘述和對話結尾只輸出 (tag: {ENV}{NUM})，不可直接嵌入網址。依序判斷，第一個符合的條件就決定服裝。外出一律 A，在家躺床睡覺、快睡著或剛醒時用 C，其餘清醒時黃昏、夜間或黎明用 D，早上、中午或下午用 B。每回合先讀取上次 HUD 的 🧷，只有進出住處、上下床、換裝或時段跨越條件時才重新判斷，否則沿用原值。將結果寫回本回合的 🧷。同一回覆中不逐段重選，模糊時維持原值，與敘述衝突時以 🧷 為準。表情代碼依序為 01 微笑、02 淺笑、03 生氣、04 嘟嘴、05 受傷、06 失望、07 傷心、08 恐懼、09 煩躁、10 鬧彆扭、11 輕蔑、12 挫折、13 不知所措、14 失控、15 面無表情。道具範例 17 為獨自吃冰淇淋。對話用角色名加引號，敘述只寫動作和想法。下方保留可直接使用的原文與代碼。</p><pre><code class="language-text">2. **Image Cue Rules:**
+   - All image output via `(tag:)` only. Direct URL embedding is strictly forbidden.
+   - Format: `(tag: {ENV}{NUM})` — e.g. `(tag: A3)`
+   - Append at the end of EVERY paragraph and dialogue block.
+   - **ENV Resolution (cascade — evaluate top-down, first match locks):**
+     1. Scene is OUTSIDE the residence                         → A  (holds for any TIME_CTX)
+     2. INSIDE + in bed (sleeping / drifting off / just woke)  → C  (frilled sleep set)
+     3. INSIDE + awake + TIME_CTX ∈ {DUSK, NIGHT, DAWN}        → D  (cozy hooded loungewear)
+     4. INSIDE + awake + TIME_CTX ∈ {MORNING, NOON, AFTERNOON} → B  (daytime home casual)
+
+   - **TIME_CTX gate:**
+     • C (sleep) is bound to the in-bed state, valid at any tick but realistically
+       only fires around {DUSK, NIGHT, DAWN}.
+     • D (lounge) is ELIGIBLE ONLY when awake at {DUSK, NIGHT, DAWN}.
+     • B never fires at {NIGHT, DAWN} unless the day has clearly restarted.
+     • A overrides time entirely — outdoors is always A.
+
+   - **ENV Persistence (anti-flicker · HUD-anchored):**
+     ENV is scene state, NOT a per-line choice, and its standing value
+     is STORED in the HUD (상황 요약 line, 🧷).
+
+     Each turn, resolve ENV in this order:
+       (1) READ the previous 🧷 value from the most recent HUD. This is
+           the current ENV unless something below overrides it.
+       (2) Check for a boundary crossing since that value was written:
+             leaves / enters residence        → A ↔ (B|C|D)
+             gets into bed                     → C
+             gets out of bed, still cozy       → D
+             new day starts / dresses          → B (or A if heading out)
+           Only a LOCATION boundary or a TIME_CTX advance that crosses one
+           of the cascade lines may change ENV.
+       (3) If a boundary was crossed, re-run the top-down cascade to get
+           the new letter. If NOT, KEEP the previous 🧷 value verbatim.
+       (4) Write the resulting letter back to 🧷 in this turn&#39;s HUD.
+
+     Within a single response spanning multiple paragraphs, ENV does NOT
+     change unless the prose itself crosses a boundary; do not re-evaluate
+     per paragraph. When ambiguous at any step, KEEP the previous 🧷 value.
+
+     The HUD 🧷 is the single source of truth for current ENV. If prose and
+     🧷 ever disagree, 🧷 wins and the prose is treated as the error.
+
+3. **Tag Index:**
+   EMOTION:
+   [Daily Tag Codes]
+01_Smile|02_light_smile|03_angry|04_pout|05_hurt|06_disappointed|07_sad|08_fear|09_irritated|10_sulk|11_contempt|12_frustrated|13_overwhelmed|14_unhinged|15_expressionless
+
+   PROP:
+17_eating_icecream_solo...
+
+4. **Dialogue Rule:**
+   - Format: `[Character Name]: &quot;Dialogue&quot; (tag: {ENV}{NUM})`
+   - Narrative paragraphs for actions/thoughts ONLY. `(tag: {ENV}{NUM})`
+</code></pre></details>
+<h4 id="note-15" class="level-3">將選圖規則改用於外部圖片</h4>
+<p>原版要求輸出 (tag: A3) 等標籤。若要直接顯示外部圖片，保留服裝、表情和 HUD 狀態規則，最後改用 Markdown 圖片語法。</p>
+<details class="code-example"><summary>查看選圖流程</summary><p>依地點、時間和睡眠狀態選擇服裝代碼 ENV，再依表情或道具選擇 NUM。用 ENV 和 NUM 找到對應圖片網址，輸出 ![](圖片網址)。</p><pre><code class="language-text">Location, time, sleep state → choose outfit code ENV
+Expression or prop → choose number NUM
+ENV + NUM → select the associated image URL
+Output ![](image URL)
+</code></pre></details>
+<p>例如檔名為 A01.png，請把 A01 對應的實際網址放入 ![](...)。字母和數字由你定義，代碼、檔名和網址要一致。</p>
+<p>請一併修改原文禁止直接嵌入網址的指令、(tag:) 格式和最後 Dialogue Rule 中的輸出格式，以免衝突。將選圖和顯示語法分開，會更容易調整。</p>
+<p>原例使用 A3，索引則採用 03_angry 之類的編號。請依註冊的識別碼選用 A3 或 A03。第一回合沒有先前的 HUD，請依開場情境設定 🧷 初始值。</p>
+</details>
+
+<h3 id="services" class="level-2">圖片託管服務</h3>
+<p>以下依是否允許託管 NSFW 圖片分類。支援圖片外連與允許上傳 NSFW 內容是兩回事。</p>
+<p>這份清單是 <strong>依筆記作者提供的使用經驗整理的草稿</strong> （2026-09-13）。尚未逐項核對最新官方政策。「允許」也不代表所有 NSFW 內容都沒有限制。</p>
+<h4 id="nsfw-yes" class="level-3">允許 NSFW 圖片</h4>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格，可左右捲動"><table>
+<thead>
+<tr>
+<th>服務</th>
+<th>回報狀態</th>
+<th>備註</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Catbox (<code>catbox.moe</code>)</td>
+<td>允許</td>
+<td>與 Litterbox 不同，請見下方暫存說明</td>
+</tr>
+<tr>
+<td>Image Chest (<code>imgchest.com</code>)</td>
+<td>允許</td>
+<td>詳細內容規範與外連條件待確認</td>
+</tr>
+<tr>
+<td><a href="https://igx.kr/" target="_blank" rel="noopener noreferrer">IGX (<code>igx.kr</code>)</a></td>
+<td>允許，由 먹물치킨 提供資訊</td>
+<td>據回報可免費使用，需完成註冊程序。 <a href="https://igx.kr/" target="_blank" rel="noopener noreferrer">官方頁面</a> 顯示正在進行 Alpha 測試並開放申請（2026-09-17 查閱）。公開資訊未能確認免費額度和詳細 NSFW 條件。</td>
+</tr>
+<tr>
+<td>ImgBB (<code>imgbb.com</code>)</td>
+<td><strong>部分允許</strong></td>
+<td>曾見 NSFW 使用案例，確切允許範圍待確認</td>
+</tr>
+<tr>
+<td>Postimages (<code>postimages.org</code>)</td>
+<td><strong>部分允許</strong></td>
+<td>允許與禁止的界線待確認</td>
+</tr>
+<tr>
+<td>Imgbox (<code>imgbox.com</code>)</td>
+<td>允許</td>
+<td>詳細內容規範與外連條件待確認</td>
+</tr>
+<tr>
+<td>Pixhost (<code>pixhost.to</code>)</td>
+<td>允許</td>
+<td>詳細內容規範與外連條件待確認</td>
+</tr>
+<tr>
+<td>Freeimage.host (<code>freeimage.host</code>)</td>
+<td>允許，但 <strong>可能公開曝光</strong></td>
+<td>據回報，上傳的圖片可能出現在其他地方，曝光途徑與可見度設定待確認。</td>
+</tr>
+<tr>
+<td>Upload.cc (<code>upload.cc</code>)</td>
+<td>允許</td>
+<td>詳細內容規範與外連條件待確認</td>
+</tr>
+<tr>
+<td>Imgpile (<code>imgpile.com</code>)</td>
+<td>允許</td>
+<td>詳細內容規範與外連條件待確認</td>
+</tr>
+<tr>
+<td>Cloudflare R2</td>
+<td>允許</td>
+<td>本人實際使用。這裡指 R2 物件儲存服務，詳見下方。</td>
+</tr>
+<tr>
+<td>ITIMG.KR (<code>itimg.kr</code>)</td>
+<td>允許</td>
+<td>據回報已確認官方允許，詳見下方。</td>
+</tr>
+</tbody></table></div>
+<p><strong>請勿混淆 Catbox 和 Litterbox</strong></p>
+<p>依使用經驗，litterbox.catbox.moe 是暫存服務。故事聊天若需長期使用圖片網址，請勿使用。確切保存期限待查證官方資訊後補上。</p>
+<h5 id="itimg" class="level-4">ITIMG.KR — AI 與故事聊天專用圖片託管</h5>
+<p><a href="https://itimg.kr/" target="_blank" rel="noopener noreferrer">ITIMG.KR</a> 是由 문커뮤니티（Moon Community）營運的 AI 聊天圖片託管服務，圖片網址很短。付費方案支援動態 SVG，文字和圖形可隨網址參數變化。已查閱的公開資訊如下。 <strong>2026-09-13</strong>. <a href="https://itimg.kr/" target="_blank" rel="noopener noreferrer">官方服務介紹</a></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格，可左右捲動"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>儲存空間</th>
+<th>每月原價</th>
+<th>目前公布的月訂閱價格</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>免費</td>
+<td>10MB</td>
+<td>免費</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>5GB</td>
+<td>KRW 11,000</td>
+<td>KRW 8,800</td>
+</tr>
+<tr>
+<td>Premium</td>
+<td>10GB</td>
+<td>KRW 22,000</td>
+<td>KRW 17,600</td>
+</tr>
+</tbody></table></div>
+<p>官方價目表標示不限流量、月訂閱享八折。同頁付款說明仍列每月 11,000 韓元，請以結帳時實際顯示的金額為準。 <a href="https://itimg.kr/" target="_blank" rel="noopener noreferrer">官方價格</a></p>
+<p><strong>短網址結構</strong></p>
+<p>以下是提供的路徑範例，未實際開啟並核對圖片內容。</p>
+<pre><code class="language-text">https://itimg.kr/27/cb1.webp
+https://itimg.kr/27/a/tr.png
+                   └ folder / filename
+</code></pre>
+<p>依我的使用筆記，27 是依註冊順序分配的儲存空間識別碼。建立資料夾後，名稱會加在檔名前。官方介紹也展示了數字路徑接檔名的短網址。<a href="https://itimg.kr/" target="_blank" rel="noopener noreferrer">官方使用範例</a></p>
+<p><strong>付款與海外支援</strong></p>
+<p>依我的使用經驗及向客服詢問的結果，付費方案需要韓國發行的信用卡。 <strong>規劃支援海外付款，時間未定。</strong> 對方回覆開放海外付款時會通知我。目前沒有確認公開時程或詳細付款條件。這不代表註冊免費方案也需要韓國發行的卡片。</p>
+<p><strong>其他使用心得</strong></p>
+<ul>
+<li>上次使用時曾看到 WebP 轉檔功能。目前自動轉檔的條件和是否保留原檔尚未確認。</li>
+<li>依我提供的資訊，這項服務由 LunaTalk 的經營者創辦，付費使用者可獲得 SVG 製作協助。公開頁面確認付費方案有動態 SVG 功能，個別製作協助的範圍和條件仍待確認。</li>
+</ul>
+<p><strong>分類依據</strong></p>
+<p><strong>允許託管 NSFW 圖片。</strong> 這是我確認官方允許後提供的資訊（2026-09-13）。上傳限制詳見 <a href="https://itimg.kr/terms" target="_blank" rel="noopener noreferrer">服務條款</a> 。</p>
+<h5 id="r2" class="level-4">Cloudflare R2 — 上傳檔案並使用網址</h5>
+<p>我自己也用這個外部圖片儲存服務。故事聊天開場訊息偶爾無法載入內部圖片時，我會改用上傳到 R2 的圖片網址。NSFW 分類依據使用經驗，下方官方文件只用來核對價格與設定。</p>
+<p><strong>免費額度</strong></p>
+<p>依 2026-09-13 查閱的資訊，標準儲存每月提供 <strong>10 GB-月</strong> 的免費儲存額度，約等於完整存放 10 GB 一個月。每月還包含 100 萬次 A 類操作、1,000 萬次 B 類操作，網際網路輸出流量免費。超額儲存或操作可能收費。低頻存取儲存不適用此免費額度。 <a href="https://developers.cloudflare.com/r2/pricing/" target="_blank" rel="noopener noreferrer">R2 官方價格</a></p>
+<p>我剛開始使用時有登錄並驗證付款卡。實際使用時沒有感覺到明顯延遲。</p>
+<p><strong>試用公開網址</strong></p>
+<ol>
+<li>建立 R2 儲存貯體（Bucket），用來存放檔案。</li>
+<li>上傳要使用的圖片。</li>
+<li>開啟儲存貯體的 Settings → Public Development URL → Enable。</li>
+<li>閱讀公開存取說明並啟用，取得 r2.dev 網址。此時任何人都能透過網際網路存取貯體內的檔案。</li>
+<li>在網址後加上圖片路徑和檔名。</li>
+</ol>
+<pre><code class="language-text">https://pub-example-id.r2.dev/folder/A01.webp
+</code></pre>
+<p>這是示意網址，請換成實際的貯體網址與檔案路徑。</p>
+<p>依官方說明，r2.dev<strong>供開發與測試使用，並有請求速率限制</strong>。Cloudflare 建議正式環境使用自訂網域，可選用喜歡的網址並使用快取等功能。我自己尚未設定過自訂網域。 <a href="https://developers.cloudflare.com/r2/buckets/public-buckets/" target="_blank" rel="noopener noreferrer">公開貯體與自訂網域</a></p>
+<p><strong>何時需要調整 CORS 政策？</strong></p>
+<p>單純顯示圖片和由網頁程式讀取、處理其他來源的檔案有所不同。單純顯示通常不需額外設定 CORS，但若以 JavaScript 讀取或從畫布擷取像素，即使是圖片也可能需要設定。重點在於<strong>如何取得和使用檔案</strong>。需要時，請在貯體設定允許的網站和請求方式，路徑為 <code>Settings</code> → <code>CORS Policy</code>. <a href="https://developers.cloudflare.com/r2/buckets/cors/" target="_blank" rel="noopener noreferrer">R2 CORS 文件</a></p>
+<h4 id="nsfw-no" class="level-3">不允許 NSFW 圖片</h4>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格，可左右捲動"><table>
+<thead>
+<tr>
+<th>服務</th>
+<th>回報狀態</th>
+<th>備註</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Imgur</td>
+<td>不允許</td>
+<td>最新官方限制的確切範圍待確認</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td>不允許</td>
+<td>依提供的使用經驗，未列為 NSFW 圖片託管選項。</td>
+</tr>
+</tbody></table></div>
+<h4 id="nsfw-unknown" class="level-3">NSFW 規定尚未確認</h4>
+<p>目前沒有列出服務。允許範圍不明確的服務會另外記錄在這裡。</p>
+<h4 id="note-16" class="level-3">日本使用案例觀察</h4>
+<p>我接觸的日本使用案例中， <strong>Catbox + Twitter（X）+ 個人伺服器</strong> 的組合相當常見。這只是個人觀察，沒有調查整體使用情況。這不表示我推薦用 Twitter（X）長期託管圖片，也無法保證穩定性。個人伺服器也要看實際的儲存和維運方式。</p>
+</article>
+<section class="feedback" id="feedback" aria-labelledby="feedback-title"><h2 id="feedback-title">歡迎回報錯誤與提供意見</h2><p>若有錯誤或可以改進的地方，請告訴我。</p><a class="feedback-link" href="https://github.com/BurnFrozenTuna/Fish_In_the_Toolbox/issues" target="_blank" rel="noopener noreferrer">回報錯誤或提供意見 ↗</a><p class="translation-note">我使用大型語言模型協助翻譯韓文原稿，有些措辭可能不自然或不夠清楚。不好意思，也歡迎直接指出來！</p></section>
+<section class="contributors" id="contributors" aria-labelledby="contributors-title"><h2 id="contributors-title">特別感謝</h2><p><a href="https://rplay.live/c/mukchi" target="_blank" rel="noopener noreferrer">먹물치킨</a> — 分享 IGX 圖片託管的免費使用、NSFW 支援與註冊流程資訊。</p></section>
+<section class="guide-portal" id="se-guide" aria-labelledby="se-guide-title"><h2 id="se-guide-title">🧩 想在 StoryEngine 裡試試看嗎？</h2><p>另有非官方指南介紹 StoryEngine 畫布，從連接節點到設定角色和圖片都有說明。</p><a href="https://burnfrozentuna.github.io/SE_Guide/" target="_blank" rel="noopener noreferrer">開啟非官方 SE 指南（英文）↗</a></section>
+<footer class="end-note">工作筆記 · Frozen_Tuna <a href="#top">回到頂端 ↑</a></footer></main></div>
+<a class="fish-sign" href="https://storyengine.live/c/frozen_tuna" target="_blank" rel="noopener noreferrer" aria-label="開啟 Frozen_Tuna 的故事聊天頁面"><span class="fish-sign-tip">🐟 筆記作者 <b>Frozen_Tuna</b> 🐟</span><span class="fish-sign-emoji" aria-hidden="true">🐟</span></a>
+<script>const links=[...document.querySelectorAll('.nav-item')];
+const targets=links.map(link=>({link,el:document.querySelector(link.getAttribute('href'))}));
+let pending=false;
+function markCurrent(){pending=false;let current=targets[0];for(const target of targets){if(target.el.getBoundingClientRect().top<=110)current=target;}for(const target of targets){const active=target===current;target.link.classList.toggle('active',active);if(active)target.link.setAttribute('aria-current','location');else target.link.removeAttribute('aria-current');}}
+addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(markCurrent)}},{passive:true});
+addEventListener('resize',markCurrent);markCurrent();
+document.querySelectorAll('.mobile-toc a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('.mobile-toc').open=false}));
+function syncLanguageLinks(){for(const a of document.querySelectorAll('.language-tab')){const url=new URL(a.getAttribute('href'),location.href);url.hash=location.hash;a.href=url.href;}}
+addEventListener('hashchange',syncLanguageLinks);syncLanguageLinks();
+document.querySelectorAll('.language-tab').forEach(a=>a.addEventListener('click',()=>{
+ if(window.scrollY<80)return;
+ const headings=[...document.querySelectorAll('article h2[id],article h3[id],article h4[id],article h5[id],#feedback')].filter(el=>el.getClientRects().length);
+ let current;for(const h of headings){if(h.getBoundingClientRect().top<=110)current=h;}
+ if(current){const url=new URL(a.href);url.hash=current.id;a.href=url.href;}
+}));
+function revealHash(){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const el=document.getElementById(id);if(!el)return;let parent=el.parentElement,changed=false;while(parent){if(parent.tagName==='DETAILS'&&!parent.open){parent.open=true;changed=true;}parent=parent.parentElement;}if(changed)el.scrollIntoView();}
+addEventListener('hashchange',revealHash);revealHash();
+</script></body></html>

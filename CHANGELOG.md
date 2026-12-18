@@ -1,5 +1,9 @@
 # 2.6.0 — 2026-12-01
 
+## 2.7.0 — 2026-12-18
+
+- Added Traditional Chinese (Taiwan) across the toolbox, lab, credits and guide.
+
 ## 2.6.3 — 2026-12-01
 
 - Added EMSC’s local-install toolbox portal with Korean, English, and Japanese artwork and descriptions.

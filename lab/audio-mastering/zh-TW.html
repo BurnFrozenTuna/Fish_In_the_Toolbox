@@ -1,0 +1,117 @@
+<!doctype html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; worker-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>簡易音訊母帶處理 · Fish In the Toolbox</title><style>*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#101725;color:#e9edf8;font:15px/1.65 system-ui,-apple-system,'Segoe UI',sans-serif}body:before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(#101725ea,#101725ef),url('../../assets/images/home-studio-landscape.png') center/cover}main{max-width:1120px;padding:24px;margin:auto}a{color:#c8b9fa;text-underline-offset:4px}nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.languages{display:flex;gap:14px}.languages [aria-current]{color:#9de5c9}header{margin:28px 0 22px}h1{font-size:clamp(26px,4vw,38px);margin:4px 0 10px;line-height:1.3}h2{font-size:19px;margin:0 0 14px}p{margin:8px 0;color:#bac8d9}.eyebrow{font-size:12px;letter-spacing:.16em;color:#c8b9fa}.privacy{color:#a0dec7;font-size:14px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel{padding:22px;border:1px solid #4d536f;border-radius:15px;background:#172338eb;margin-bottom:20px}.drop{padding:22px;border:1px dashed #8d7cad;border-radius:12px;text-align:center;background:#1d2439}.drop.over{border-color:#9dedce;background:#233c43}input,select,button{font:inherit}input[type=file]{max-width:100%}input::file-selector-button,button,.download{padding:10px 15px;border:1px solid #8d77b5;border-radius:8px;background:#bda7ef;color:#221a33;font:inherit;font-weight:650;cursor:pointer}input::file-selector-button{margin-right:10px}button.secondary{background:#28354f;color:#e0e6f1;border-color:#5e6c86}button:disabled{opacity:.4;cursor:default}.download{display:inline-block;text-decoration:none;margin-top:12px}select{width:100%;padding:10px;border:1px solid #5a6884;border-radius:8px;color:#e4e9f4;background:#152438}label{display:block;margin-bottom:12px}.slider-label{display:flex;justify-content:space-between;gap:12px}.slider-label output{color:#cbb7f6;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#c0a8f2}fieldset{padding:0;margin:0;border:0;min-width:0}fieldset:disabled{opacity:.55}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.check{display:flex;align-items:center;gap:8px;margin:15px 0 6px}.check input{width:18px;height:18px;accent-color:#a0e6c7}.hint{font-size:13px;color:#a6b8ce}.file-name{overflow-wrap:anywhere;color:#e4e8f5}.status{min-height:28px;color:#a6e2cc}.error{color:#ffadb8}.transport{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.transport span{margin-left:auto;font-variant-numeric:tabular-nums}.meters{border-top:1px solid #45546c;margin-top:20px;padding-top:12px}.meters p{font-size:13px;font-variant-numeric:tabular-nums}.meters b{color:#d3c2fb}.meters small{color:#a9bdd5}details{border:1px solid #4d536f;border-radius:12px;padding:16px;margin-bottom:20px}summary{cursor:pointer}footer{font-size:12px;color:#a7b5c8;padding:16px 0;border-top:1px solid #43516a}footer a{margin-right:12px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #9dedce;outline-offset:4px}[hidden]{display:none!important}@media(max-width:720px){main{padding:18px 14px}.layout{grid-template-columns:1fr;gap:0}.panel{padding:17px}input[type=file]{font-size:12px}.actions button{flex:1}.transport span{font-size:13px}.languages{font-size:13px}}</style><style>.languages,.topbar,.language-tabs,nav{flex-wrap:wrap}.languages{max-width:100%}.languages a{white-space:nowrap}html:lang(zh-TW) body{word-break:normal;overflow-wrap:anywhere}html:lang(zh-TW) .community-banner small{display:block;text-align:center;color:#d4ecff}</style></head><body><main><nav><a href="../index.html?lang=zh-TW">← 返回實驗室</a><div class="languages"><a href="ko.html?lang=ko" lang="ko" >한국어</a><a href="en.html?lang=en" lang="en">English</a><a href="ja.html?lang=ja" lang="ja" >日本語</a><a href="zh-TW.html?lang=zh-TW" lang="zh-TW" hreflang="zh-TW" aria-current="page">繁體中文（台灣）</a></div></nav><header><p class="eyebrow">FISH LAB／母帶處理</p><h1>簡易音訊母帶處理</h1><p>調整音色與動態，再儲存為 WAV 或 MP3。</p><p class="privacy">● 在瀏覽器內處理，不需 AI、API 金鑰或上傳。</p></header><section class="panel"><div class="drop" id="drop"><label for="file">拖曳一個音訊檔到這裡，或按一下選擇檔案。</label><input id="file" type="file" accept="audio/*,.flac,.m4a" aria-label="選擇音訊"></div><p class="hint">支援瀏覽器可解碼的 MP3、WAV、FLAC、M4A 等格式。上限 100 MiB、10 分鐘，限單聲道或立體聲。</p><p class="file-name" id="file-name"></p></section><div class="layout"><section class="panel"><h2>01 · 音色與動態</h2><fieldset id="settings"><label>快速預設<select id="preset"><option value="natural">自然</option><option value="clear">清晰</option><option value="warm">渾厚</option><option value="custom">自訂</option></select></label><label><span class="slider-label">低音 · 120 Hz<output id="low-value">0 dB</output></span><input id="low" aria-label="低音 · 120 Hz" type="range" min="-6" max="6" value="0" step="0.5"></label><label><span class="slider-label">中音 · 1 kHz<output id="mid-value">0 dB</output></span><input id="mid" aria-label="中音 · 1 kHz" type="range" min="-6" max="6" value="0" step="0.5"></label><label><span class="slider-label">高音 · 6 kHz<output id="high-value">0 dB</output></span><input id="high" aria-label="高音 · 6 kHz" type="range" min="-6" max="6" value="0" step="0.5"></label><label><span class="slider-label">壓縮強度<output id="compression-value">20%</output></span><input id="compression" aria-label="壓縮強度" type="range" min="0" max="100" value="20" step="1"></label><label><span class="slider-label">輸出增益<output id="gain-value">1 dB</output></span><input id="gain" aria-label="輸出增益" type="range" min="-12" max="12" value="1" step="0.5"></label><label><span class="slider-label">取樣峰值上限<output id="ceiling-value">-1 dB</output></span><input id="ceiling" aria-label="取樣峰值上限" type="range" min="-6" max="-0.5" value="-1" step="0.5"></label></fieldset><div class="actions"><button id="render" disabled>建立處理後版本</button><button id="cancel" class="secondary">取消處理</button></div><p class="status" id="status" role="status" aria-live="polite">請選擇音訊檔。</p></section><div><section class="panel"><h2>02 · 與原音比較</h2><label>試聽版本<select id="source" disabled><option value="original">原音</option><option value="master">處理後</option></select></label><div class="transport"><button id="play" disabled>▶ 播放</button><button id="restart" class="secondary">從頭播放</button><span id="time">0:00 / 0:00</span></div><input id="seek" aria-label="播放位置" type="range" min="0" max="1" step=".01" value="0" disabled><label class="check"><input id="match" type="checkbox" checked disabled>以相近音量比較</label><p class="hint">依整首音訊的 RMS 調低較大聲的版本。試聽增益不影響儲存的檔案。</p><div class="meters" id="meters" hidden><p><b>原音</b><br><span id="before-meter"></span></p><p><b>處理後</b><br><span id="after-meter"></span></p><small id="reduction"></small></div></section><section class="panel"><h2>03 · 儲存檔案</h2><label>檔案格式<select id="format"><option value="wav">WAV · 24 位元 PCM</option><option value="mp3">MP3 · 檔案較小</option></select></label><label id="mp3-options" hidden>MP3 品質<select id="bitrate"><option value="128" >128 kbps</option><option value="192" >192 kbps</option><option value="256" >256 kbps</option><option value="320" selected>320 kbps</option></select></label><p class="hint">輸出取樣率為 44.1 kHz。WAV 以 24 位元 PCM 儲存，MP3 則以選定的位元率重新進行有損壓縮。</p><button id="save" disabled>建立下載檔</button><a id="download" class="download" hidden>下載</a></section></div></div><details><summary>使用前須知</summary><p>這是微調音色和音量的實驗工具，無法修復削波失真或分離混濁的樂器聲。適合的設定依曲目而異。</p><p>儀表顯示取樣峰值和整首音訊的 RMS，並非 LUFS 或真峰值。MP3 編碼可能使峰值略升，原檔不會變更。</p><p>解碼和處理需要足夠的記憶體。儲存前請與原音比較。</p></details><footer>Fish In the Toolbox · v2.4.0 · <a href="../../zh-TW/index.html">工具箱</a><p>編碼器、授權與原始碼： <a href="https://github.com/zhuker/lamejs" target="_blank" rel="noopener noreferrer">lamejs 1.2.1</a><a href="https://lame.sourceforge.net/" target="_blank" rel="noopener noreferrer">LAME</a><a href="../../assets/vendor/LGPL-3.0.txt">LGPL-3.0</a><a href="../../assets/vendor/GPL-3.0.txt">GPL-3.0</a><a href="../../assets/vendor/LAME-NOTICE.txt">聲明</a><a href="../../assets/vendor/lamejs-1.2.1.tgz" download>原始碼（.tgz）</a></p></footer></main><script>const t={"title":"簡易音訊母帶處理","back":"← 返回實驗室","home":"工具箱","desc":"調整音色與動態，再儲存為 WAV 或 MP3。","privacy":"在瀏覽器內處理，不需 AI、API 金鑰或上傳。","pick":"選擇音訊","drop":"拖曳一個音訊檔到這裡，或按一下選擇檔案。","inputHint":"支援瀏覽器可解碼的 MP3、WAV、FLAC、M4A 等格式。上限 100 MiB、10 分鐘，限單聲道或立體聲。","settings":"音色與動態","preset":"快速預設","natural":"自然","clear":"清晰","warm":"渾厚","custom":"自訂","low":"低音 · 120 Hz","mid":"中音 · 1 kHz","high":"高音 · 6 kHz","compression":"壓縮強度","gain":"輸出增益","ceiling":"取樣峰值上限","render":"建立處理後版本","cancel":"取消處理","preview":"與原音比較","original":"原音","master":"處理後","source":"試聽版本","match":"以相近音量比較","matchHint":"依整首音訊的 RMS 調低較大聲的版本。試聽增益不影響儲存的檔案。","play":"▶ 播放","pause":"Ⅱ 暫停","restart":"從頭播放","seek":"播放位置","peak":"取樣峰值","reduction":"限制器最大衰減量","output":"儲存檔案","format":"檔案格式","wav":"WAV · 24 位元 PCM","mp3":"MP3 · 檔案較小","bitrate":"MP3 品質","save":"建立下載檔","download":"下載","formatHint":"輸出取樣率為 44.1 kHz。WAV 以 24 位元 PCM 儲存，MP3 則以選定的位元率重新進行有損壓縮。","limits":"使用前須知","scope":"這是微調音色和音量的實驗工具，無法修復削波失真或分離混濁的樂器聲。適合的設定依曲目而異。","meterHint":"儀表顯示取樣峰值和整首音訊的 RMS，並非 LUFS 或真峰值。MP3 編碼可能使峰值略升，原檔不會變更。","empty":"請選擇音訊檔。","loading":"正在讀取音訊…","ready":"準備就緒，請調整設定並建立處理後版本。","changed":"設定已變更，請重新建立處理後版本。","processing":"正在調整音色、壓縮動態並限制峰值…","done":"處理完成，儲存前請與原音比較。","encoding":"正在準備下載…","saved":"檔案已備妥，請按下載儲存。","failed":"無法處理檔案，請改用瀏覽器支援的格式或較短的音訊。","limit":"上限 100 MiB、10 分鐘，限單聲道或立體聲。","one":"一次請選擇一個音訊檔。","cancelled":"已取消處理。","license":"編碼器、授權與原始碼","note":"解碼和處理需要足夠的記憶體。儲存前請與原音比較。"};
+function measure(channels) {
+  let peak=0,sum=0,count=0;
+  for(const c of channels)for(let i=0;i<c.length;i++){const x=c[i];if(!Number.isFinite(x))throw Error('invalid');peak=Math.max(peak,Math.abs(x));sum+=x*x;count++;}
+  return {peak,rms:Math.sqrt(sum/Math.max(1,count))};
+}
+function limitPeaks(channels,rate,ceilingDb=-1) {
+  // Linked stereo, 5 ms lookahead sample-peak limiter. This is not a true-peak limiter.
+  const n=channels[0].length,window=Math.max(1,Math.round(rate*.005)),ceiling=10**(ceilingDb/20);
+  const peaks=new Float32Array(n);for(const c of channels)for(let i=0;i<n;i++)peaks[i]=Math.max(peaks[i],Math.abs(c[i]));
+  const deque=new Int32Array(window+2);let head=0,tail=0,right=0,gain=1,minGain=1;
+  const cap=deque.length,release=Math.exp(-1/(rate*.08));
+  for(let i=0;i<n;i++){
+    while(head!==tail&&deque[head]<i)head=(head+1)%cap;
+    while(right<n&&right<=i+window){while(head!==tail&&peaks[deque[(tail-1+cap)%cap]]<=peaks[right])tail=(tail-1+cap)%cap;deque[tail]=right++;tail=(tail+1)%cap;}
+    const max=peaks[deque[head]],required=max>ceiling?ceiling/max:1;
+    gain=required<gain?required:required+(gain-required)*release;minGain=Math.min(minGain,gain);
+    for(const c of channels)c[i]=Math.max(-ceiling,Math.min(ceiling,c[i]*gain));
+  }
+  return {channels,reductionDb:-20*Math.log10(Math.max(minGain,1e-12))};
+}
+function pcm16(channel,start=0,end=channel.length){
+  const a=new Int16Array(end-start);for(let i=start;i<end;i++){const x=Math.max(-1,Math.min(1,channel[i]));a[i-start]=Math.round(x*(x<0?32768:32767));}return a;
+}
+function wav24(channels,rate){
+  const frames=channels[0].length,n=channels.length,size=frames*n*3,buffer=new ArrayBuffer(44+size+(size&1)),v=new DataView(buffer);
+  const text=(p,s)=>{for(let i=0;i<s.length;i++)v.setUint8(p+i,s.charCodeAt(i));};
+  text(0,'RIFF');v.setUint32(4,buffer.byteLength-8,true);text(8,'WAVE');text(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,n,true);v.setUint32(24,rate,true);v.setUint32(28,rate*n*3,true);v.setUint16(32,n*3,true);v.setUint16(34,24,true);text(36,'data');v.setUint32(40,size,true);
+  let p=44;for(let i=0;i<frames;i++)for(const c of channels){const x=Math.max(-1,Math.min(1,c[i])),s=Math.round(x*(x<0?8388608:8388607));v.setUint8(p++,s&255);v.setUint8(p++,(s>>8)&255);v.setUint8(p++,(s>>16)&255);}
+  return buffer;
+}
+
+const $=id=>document.getElementById(id),SR=44100,fields=['low','mid','high','compression','gain','ceiling'];
+let original=null,master=null,originalStats=null,masterStats=null,job=0,worker=null,busy=false,downloadURL='',audioContext=null,source=null,volume=null,position=0,started=0,playing=false,playJob=0;
+const number=id=>Number($(id).value),db=x=>x>0?(20*Math.log10(x)).toFixed(1):'−∞';
+const seconds=x=>`${Math.floor(x/60)}:${String(Math.floor(x%60)).padStart(2,'0')}`;
+function status(text,error=false){$('status').textContent=text;$('status').classList.toggle('error',error);}
+function revoke(){if(downloadURL)URL.revokeObjectURL(downloadURL);downloadURL='';$('download').hidden=true;$('download').removeAttribute('href');}
+function buttons(){
+ $('settings').disabled=busy;$('file').disabled=busy;$('render').disabled=busy||!original;$('save').disabled=busy||!master;$('format').disabled=busy;$('bitrate').disabled=busy;
+ $('play').disabled=busy||!original;$('source').disabled=busy||!master;$('match').disabled=busy||!master;$('seek').disabled=busy||!original;
+ $('mp3-options').hidden=$('format').value!=='mp3';
+}
+function stopPlayback(){
+ playJob++;if(playing&&audioContext)position=Math.min(original.duration,position+audioContext.currentTime-started);
+ playing=false;if(source){source.onended=null;try{source.stop();}catch{}source.disconnect();source=null;}if(volume){volume.disconnect();volume=null;}$('play').textContent=t.play;updateTime();
+}
+function updateTime(){if(!original)return;const now=playing?Math.min(original.duration,position+audioContext.currentTime-started):position;$('seek').value=now;$('time').textContent=seconds(now)+' / '+seconds(original.duration);}
+function comparisonGain(which){
+ if(!$('match').checked||!masterStats||!originalStats)return 1;const rms=which==='master'?masterStats.rms:originalStats.rms,target=Math.min(masterStats.rms,originalStats.rms);return rms>1e-8?Math.min(1,target/rms):1;
+}
+async function play(){
+ if(!original||busy)return;if(playing){stopPlayback();return;}const token=++playJob;
+ try{audioContext??=new AudioContext();await audioContext.resume();if(token!==playJob)return;
+  const which=$('source').value,b=which==='master'&&master?master:original;if(position>=b.duration)position=0;
+  source=audioContext.createBufferSource();source.buffer=b;volume=audioContext.createGain();volume.gain.value=0;volume.gain.linearRampToValueAtTime(comparisonGain(which),audioContext.currentTime+.015);source.connect(volume);volume.connect(audioContext.destination);
+  started=audioContext.currentTime;playing=true;source.onended=()=>{if(token===playJob){playing=false;position=0;$('play').textContent=t.play;updateTime();}};source.start(0,position);$('play').textContent=t.pause;
+ }catch{status(t.failed,true);}
+}
+$('play').onclick=play;$('restart').onclick=()=>{stopPlayback();position=0;updateTime();};
+$('source').onchange=()=>{const was=playing;stopPlayback();if(was)play();};
+$('match').onchange=()=>{if(volume)volume.gain.setTargetAtTime(comparisonGain($('source').value),audioContext.currentTime,.015);};
+$('seek').oninput=()=>{const p=number('seek');stopPlayback();position=p;updateTime();};
+setInterval(()=>{if(playing)updateTime();},100);
+function cancel(){job++;if(worker)worker.terminate();worker=null;busy=false;stopPlayback();buttons();}
+function dirty(){stopPlayback();master=null;masterStats=null;$('source').value='original';revoke();$('meters').hidden=true;buttons();if(original)status(t.changed);}
+for(const id of fields){$(id).oninput=()=>{$(id+'-value').textContent=$(id).value+(id==='compression'?'%':' dB');$('preset').value='custom';dirty();};}
+const presets={natural:[0,0,0,20,1,-1],clear:[-1,1,2,30,1,-1],warm:[2,0,-1,40,2,-1]};
+$('preset').onchange=()=>{const p=presets[$('preset').value];if(!p)return;fields.forEach((id,i)=>{$(id).value=p[i];$(id+'-value').textContent=p[i]+(id==='compression'?'%':' dB');});dirty();};
+$('format').onchange=()=>{revoke();buttons();};$('bitrate').onchange=revoke;
+async function selectFile(f){
+ cancel();revoke();original=master=null;originalStats=masterStats=null;position=0;$('source').value='original';$('meters').hidden=true;$('file-name').textContent='';$('time').textContent='0:00 / 0:00';$('seek').value=0;buttons();
+ if(!f){status(t.empty);return;}if(f.size>100*1024*1024||!f.size){status(t.limit,true);return;}
+ const token=job;busy=true;buttons();status(t.loading);
+ try{
+  const encoded=await f.arrayBuffer();if(token!==job)return;const decoder=new OfflineAudioContext(2,1,SR);const decoded=await decoder.decodeAudioData(encoded);if(token!==job)return;
+  if(decoded.duration>600||decoded.numberOfChannels>2||decoded.numberOfChannels<1)throw Error('limit');
+  original=decoded;originalStats=measure(Array.from({length:decoded.numberOfChannels},(_,c)=>decoded.getChannelData(c)));$('file-name').textContent=f.name+' · '+seconds(decoded.duration)+' · '+decoded.numberOfChannels+' ch · 44.1 kHz';$('seek').max=decoded.duration;updateTime();status(t.ready);
+ }catch(e){if(token===job)status(e.message==='limit'?t.limit:t.failed,true);}
+ finally{if(token===job){busy=false;buttons();}}
+}
+$('file').onchange=e=>selectFile(e.target.files[0]);
+for(const event of ['dragover','dragenter'])$('drop').addEventListener(event,e=>{e.preventDefault();$('drop').classList.add('over');});$('drop').ondragleave=()=>$('drop').classList.remove('over');
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');if(e.dataTransfer.files.length===1)selectFile(e.dataTransfer.files[0]);else status(t.one,true);};
+$('cancel').onclick=()=>{cancel();status(original?t.cancelled:t.empty);};
+function workerTask(data,token){return new Promise((resolve,reject)=>{
+ worker=new Worker('worker.js?v=2.4.0');worker.onerror=()=>{worker?.terminate();worker=null;reject(Error('worker'));};worker.onmessage=e=>{
+  if(token!==job)return;if(e.data.progress!==undefined){status(t.encoding+' '+Math.round(e.data.progress*100)+'%');return;}
+  worker.terminate();worker=null;if(e.data.error)reject(Error('worker'));else resolve(e.data);
+ };worker.postMessage(data,data.channels.map(c=>c.buffer));
+});}
+$('render').onclick=async()=>{
+ if(!original||busy)return;cancel();dirty();const token=job;busy=true;buttons();status(t.processing);
+ try{
+  const off=new OfflineAudioContext(original.numberOfChannels,original.length,SR),src=off.createBufferSource();src.buffer=original;let tail=src;
+  for(const [type,freq,id]of [['lowshelf',120,'low'],['peaking',1000,'mid'],['highshelf',6000,'high']]){const f=off.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=.8;f.gain.value=number(id);tail.connect(f);tail=f;}
+  if(number('compression')>0){const c=off.createDynamicsCompressor();c.threshold.value=-18;c.knee.value=12;c.ratio.value=1+number('compression')/25;c.attack.value=.01;c.release.value=.18;tail.connect(c);tail=c;}
+  const gain=off.createGain();gain.gain.value=10**(number('gain')/20);tail.connect(gain);gain.connect(off.destination);src.start();
+  const rendered=await off.startRendering();if(token!==job)return;
+  const channels=Array.from({length:rendered.numberOfChannels},(_,i)=>rendered.getChannelData(i).slice());
+  const result=await workerTask({action:'finish',channels,rate:SR,ceiling:number('ceiling')},token);if(token!==job)return;
+  master=new AudioBuffer({numberOfChannels:result.channels.length,length:result.channels[0].length,sampleRate:SR});result.channels.forEach((c,i)=>master.copyToChannel(c,i));masterStats=result.stats;
+  $('source').value='master';$('before-meter').textContent=`${t.peak} ${db(originalStats.peak)} dBFS · RMS ${db(originalStats.rms)} dBFS`;
+  $('after-meter').textContent=`${t.peak} ${db(masterStats.peak)} dBFS · RMS ${db(masterStats.rms)} dBFS`;
+  $('reduction').textContent=t.reduction+' '+result.reductionDb.toFixed(1)+' dB';$('meters').hidden=false;status(t.done);
+ }catch{if(token===job)status(t.failed,true);}finally{if(token===job){busy=false;buttons();}}
+};
+$('save').onclick=async()=>{
+ if(!master||busy)return;cancel();revoke();const token=job;busy=true;buttons();status(t.encoding);
+ try{
+  const format=$('format').value,channels=Array.from({length:master.numberOfChannels},(_,i)=>master.getChannelData(i).slice());
+  const r=await workerTask({action:format,channels,rate:SR,bitrate:number('bitrate')},token);if(token!==job)return;
+  const blob=new Blob([r.buffer],{type:format==='mp3'?'audio/mpeg':'audio/wav'});downloadURL=URL.createObjectURL(blob);$('download').href=downloadURL;$('download').download='Fish-Master.'+format;$('download').textContent=t.download+' · '+(blob.size/1048576).toFixed(2)+' MiB';$('download').hidden=false;status(t.saved);
+ }catch{if(token===job)status(t.failed,true);}finally{if(token===job){busy=false;buttons();}}
+};
+addEventListener('pagehide',()=>{cancel();revoke();audioContext?.close();audioContext=null;});buttons();
+</script></body></html>
